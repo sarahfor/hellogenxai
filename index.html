@@ -15,24 +15,29 @@
             font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
             background: linear-gradient(135deg, #b8c9d9 0%, #8a9fb5 100%);
             min-height: 100vh;
-            padding: 20px;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
             color: #333;
+            overflow: hidden;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 0 auto;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
         }
 
         .header {
             background: linear-gradient(135deg, #7a9cb8 0%, #6a8ca8 100%);
             color: white;
-            padding: 35px;
+            padding: 25px 35px;
             text-align: center;
+            flex-shrink: 0;
         }
 
         .header h1 {
@@ -54,6 +59,9 @@
 
         .content {
             padding: 35px;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .job-context {
@@ -83,8 +91,178 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header .subtitle {
+                font-size: 16px;
+            }
+
+            .header .company {
+                font-size: 13px;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .job-context {
+                padding: 18px;
+                margin-bottom: 20px;
+            }
+
+            .job-context h3 {
+                font-size: 18px;
+            }
+
+            .job-context ul {
+                margin-left: 20px;
+                line-height: 1.7;
+            }
+
             .menu {
                 grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .menu-item {
+                padding: 20px;
+            }
+
+            .menu-item h3 {
+                font-size: 18px;
+            }
+
+            .menu-item p {
+                font-size: 14px;
+            }
+
+            .scenario {
+                padding: 18px;
+                margin: 20px 0;
+            }
+
+            .scenario h3 {
+                font-size: 18px;
+            }
+
+            .scenario ul {
+                margin: 15px 0 15px 25px;
+            }
+
+            .question {
+                padding: 18px;
+                margin: 20px 0;
+            }
+
+            .question h3 {
+                font-size: 17px;
+            }
+
+            textarea {
+                padding: 14px;
+                font-size: 16px;
+                min-height: 120px;
+            }
+
+            .btn {
+                padding: 14px 28px;
+                font-size: 15px;
+                width: 100%;
+                margin-top: 12px;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .feedback {
+                padding: 18px;
+                margin: 20px 0;
+            }
+
+            .feedback h4 {
+                font-size: 17px;
+            }
+
+            .score {
+                font-size: 22px;
+            }
+
+            .summary {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            .summary h3 {
+                font-size: 19px;
+            }
+
+            .key-points {
+                padding: 15px;
+            }
+
+            .key-points ul {
+                margin-left: 20px;
+            }
+
+            .amazon-principle {
+                padding: 15px;
+            }
+
+            .code-example {
+                padding: 15px;
+                font-size: 13px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .code-example code {
+                font-size: 13px;
+            }
+
+            .copy-btn {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .tips-box {
+                padding: 15px;
+            }
+
+            .tips-box h4 {
+                font-size: 16px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            table th,
+            table td {
+                padding: 10px 8px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+
+            ol, ul {
+                padding-left: 25px;
             }
         }
 
@@ -373,6 +551,71 @@
         .tips-box h4 {
             color: #856404;
             margin-bottom: 12px;
+        }
+
+        /* Additional mobile optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            /* Disable hover effects on touch devices */
+            .menu-item:hover {
+                transform: none;
+                box-shadow: 0 4px 16px rgba(122, 156, 184, 0.3);
+            }
+
+            .btn:hover {
+                transform: none;
+                box-shadow: 0 4px 16px rgba(122, 156, 184, 0.4);
+            }
+
+            /* Add tap highlight for better touch feedback */
+            .menu-item:active {
+                transform: scale(0.98);
+                opacity: 0.9;
+            }
+
+            .btn:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* Better scrolling for code blocks on mobile */
+        @media (max-width: 768px) {
+            .code-example {
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .code-example pre {
+                white-space: pre;
+                word-wrap: normal;
+            }
+
+            /* Ensure buttons don't overflow on mobile */
+            button {
+                max-width: 100%;
+                word-wrap: break-word;
+            }
+
+            /* Improve list readability on mobile */
+            li {
+                margin: 8px 0;
+            }
+
+            /* Better spacing for paragraphs on mobile */
+            p {
+                line-height: 1.6;
+            }
+        }
+
+        /* Smooth scrolling for better UX */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Ensure content doesn't overflow on small screens */
+        * {
+            max-width: 100%;
+            box-sizing: border-box;
         }
     </style>
 </head>
