@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon AGI DS - Agentic AI Teacher Interview Prep</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #b8c9d9 0%, #8a9fb5 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #7a9cb8 0%, #6a8ca8 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header .company {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .content {
+            padding: 35px;
+        }
+
+        .job-context {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #7a9cb8;
+        }
+
+        .job-context h3 {
+            color: #6a8ca8;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .job-context ul {
+            margin-left: 25px;
+            line-height: 2;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #7a9cb8 0%, #6a8ca8 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(122, 156, 184, 0.3);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(122, 156, 184, 0.5);
+        }
+
+        .menu-item h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .menu-item p {
+            font-size: 15px;
+            opacity: 0.92;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .scenario {
+            background: #f7f9fc;
+            padding: 28px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #7a9cb8;
+        }
+
+        .scenario h3 {
+            color: #6a8ca8;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .scenario ul {
+            margin: 15px 0 15px 35px;
+            line-height: 1.9;
+        }
+
+        .question {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .question h3 {
+            color: #6a8ca8;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #7a9cb8;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #7a9cb8 0%, #6a8ca8 100%);
+            color: white;
+            padding: 16px 38px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 16px;
+            box-shadow: 0 4px 16px rgba(122, 156, 184, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(122, 156, 184, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(108, 117, 125, 0.8) 0%, rgba(73, 80, 87, 0.8) 100%);
+            margin-left: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .feedback {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #4caf50;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback h4 {
+            color: #2e7d32;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .score {
+            font-size: 26px;
+            font-weight: bold;
+            color: #6a8ca8;
+            margin: 12px 0;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            margin-bottom: 25px;
+        }
+
+        .progress {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #7a9cb8 0%, #6a8ca8 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .summary {
+            background: #f7f9fc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .summary h3 {
+            color: #6a8ca8;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .key-points {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .key-points ul {
+            margin-left: 25px;
+            margin-top: 12px;
+        }
+
+        .key-points li {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .amazon-principle {
+            background: #f0f4f8;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #7a9cb8;
+        }
+
+        .amazon-principle strong {
+            color: #6a8ca8;
+        }
+
+        .code-example {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .code-example pre {
+            margin: 0;
+            white-space: pre;
+            user-select: all;
+        }
+
+        .code-example code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #7a9cb8;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+        }
+
+        .tips-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .tips-box h4 {
+            color: #856404;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Agentic AI Teacher Interview Prep</h1>
+            <div class="subtitle">AGI Data Services - Amazon</div>
+            <div class="company">Interactive Simulation for New Annotators</div>
+        </div>
+
+        <div class="content">
+            <!-- Main Menu -->
+            <div id="main-menu" class="section active">
+                <div class="job-context">
+                    <h3>About This Role</h3>
+                    <p style="margin-bottom: 15px;">As an <strong>Agentic AI Teacher</strong>, you'll create high-quality training data to improve Amazon's Large Language Models (LLMs). This simulation prepares you for the key responsibilities: create and annotate complex training data (text, image, video), write grammatically correct texts in different styles, use Python and SQL to automate data workflows, interpret technical documentation, handle ambiguous situations and make sound judgments, and identify and report tooling issues.</p>
+                </div>
+
+                <h2 style="margin-bottom: 20px;">Choose Your Preparation Path</h2>
+                <div class="menu">
+                    <div class="menu-item" onclick="showSection('simulation')">
+                        <h3>Full Interview Simulation</h3>
+                        <p>Complete mock interview covering all key job responsibilities (20-30 min)</p>
+                    </div>
+                    <div class="menu-item" onclick="showSection('practice')">
+                        <h3>Practice Exercises</h3>
+                        <p>Build skills in each area tested in the interview</p>
+                    </div>
+                    <div class="menu-item" onclick="showSection('guide')">
+                        <h3>Role-Specific Guide</h3>
+                        <p>Key concepts, Amazon Leadership Principles, and sample answers</p>
+                    </div>
+                    <div class="menu-item" onclick="showSection('writing-practice')">
+                        <h3>Writing Practice</h3>
+                        <p>Get feedback on your interview answers from an AI hiring manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Simulation -->
+            <div id="simulation" class="section">
+                <button class="btn back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+                <h2>Interview Simulation</h2>
+                <p style="margin: 15px 0;">Work through realistic scenarios for the Agentic AI Teacher role. Your answers will be evaluated based on Amazon's expectations and key concepts.</p>
+
+                <div class="progress">
+                    <div class="progress-bar" id="sim-progress"></div>
+                </div>
+
+                <!-- Scenario 1: Multi-Modal Annotation -->
+                <div id="sim-scenario-1">
+                    <div class="scenario">
+                        <h3>SCENARIO 1: Multi-Modal Data Annotation</h3>
+                        <p style="margin-top: 15px;">You've been assigned to create training data for an AI model that helps customers troubleshoot product issues. The task requires:</p>
+                        <ul>
+                            <li><strong>Text:</strong> Write step-by-step instructions for resetting a smart device</li>
+                            <li><strong>Image:</strong> Annotate images showing button locations on the device</li>
+                            <li><strong>Video:</strong> Verify timestamps where specific actions occur in tutorial videos</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>The challenge:</strong> The annotation guidelines say "be concise" but also "be thorough." The example provided shows 5 steps, but your device needs 8 steps to reset properly.</p>
+                    </div>
+
+                    <div class="question">
+                        <h3>QUESTION 1:</h3>
+                        <p>How do you handle this ambiguous situation? What steps do you take, and what's your reasoning?</p>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;"><em>Hint: Amazon values "Dive Deep" and "Have Backbone; Disagree and Commit"</em></p>
+                        <textarea id="sim-q1" placeholder="Type your answer here... Think about: checking documentation, asking for clarification, making a reasoned decision, documenting your choice"></textarea>
+                        <button class="btn" onclick="evaluateAnswer('sim-q1', 1)">Submit Answer</button>
+                    </div>
+
+                    <div id="feedback-1" class="feedback">
+                        <h4>Feedback:</h4>
+                        <div class="score" id="score-1"></div>
+                        <div id="feedback-text-1"></div>
+                        <button class="btn" onclick="nextQuestion(2)">Next Scenario →</button>
+                    </div>
+                </div>
+
+                <!-- Scenario 2: Creative Writing with Style Variations -->
+                <div id="sim-scenario-2" style="display:none;">
+                    <div class="scenario">
+                        <h3>SCENARIO 2: Writing Training Data with Style Variations</h3>
+                        <p style="margin-top: 15px;">You're creating training data to help the AI understand different communication styles. You need to write the same product recommendation in three different styles:</p>
+                        <ul>
+                            <li><strong>Formal/Professional:</strong> For business customers</li>
+                            <li><strong>Casual/Friendly:</strong> For everyday shoppers</li>
+                            <li><strong>Technical/Detailed:</strong> For tech-savvy users</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Product:</strong> A wireless noise-canceling headphone with 30-hour battery life, Bluetooth 5.0, and active noise cancellation.</p>
+                    </div>
+
+                    <div class="question">
+                        <h3>QUESTION 2:</h3>
+                        <p>Write a product recommendation in the <strong>Casual/Friendly</strong> style (2-3 sentences). Then explain what makes it appropriate for this style.</p>
+                        <textarea id="sim-q2" placeholder="Example format:&#10;&#10;[Your casual product recommendation here]&#10;&#10;What makes this casual/friendly:&#10;- [explanation]"></textarea>
+                        <button class="btn" onclick="evaluateAnswer('sim-q2', 2)">Submit Answer</button>
+                    </div>
+
+                    <div id="feedback-2" class="feedback">
+                        <h4>Feedback:</h4>
+                        <div class="score" id="score-2"></div>
+                        <div id="feedback-text-2"></div>
+                        <button class="btn" onclick="nextQuestion(3)">Next Scenario →</button>
+                    </div>
+                </div>
+
+                <!-- Scenario 3: Python Automation -->
+                <div id="sim-scenario-3" style="display:none;">
+                    <div class="scenario">
+                        <h3>SCENARIO 3: Automating Data Workflows</h3>
+                        <p style="margin-top: 15px;">You're annotating 5,000 customer service conversations. You notice that many conversations follow similar patterns and could benefit from automated preprocessing before annotation.</p>
+                        <p style="margin-top: 15px;"><strong>Pattern noticed:</strong> Conversations starting with "Hello, my order #[NUMBER]" should be tagged as "order_inquiry" automatically, saving annotation time.</p>
+                        <p style="margin-top: 15px;"><strong>Data format:</strong> CSV with columns: <code>conversation_id, text, category, annotator</code></p>
+                    </div>
+
+                    <div class="question">
+                        <h3>QUESTION 3:</h3>
+                        <p>Write Python pseudocode (or actual code) to:</p>
+                        <ol style="margin: 10px 0 10px 30px; line-height: 1.8;">
+                            <li>Load the CSV data</li>
+                            <li>Identify conversations matching the pattern</li>
+                            <li>Pre-tag them as "order_inquiry"</li>
+                            <li>Export the results with a flag showing which were auto-tagged</li>
+                        </ol>
+                        <textarea id="sim-q3" placeholder="Type your code/pseudocode here..."></textarea>
+                        <button class="btn" onclick="evaluateAnswer('sim-q3', 3)">Submit Answer</button>
+                    </div>
+
+                    <div id="feedback-3" class="feedback">
+                        <h4>Feedback:</h4>
+                        <div class="score" id="score-3"></div>
+                        <div id="feedback-text-3"></div>
+                        <button class="btn" onclick="nextQuestion(4)">Next Scenario →</button>
+                    </div>
+                </div>
+
+                <!-- Scenario 4: Tooling Issue -->
+                <div id="sim-scenario-4" style="display:none;">
+                    <div class="scenario">
+                        <h3>SCENARIO 4: Identifying and Reporting Tooling Issues</h3>
+                        <p style="margin-top: 15px;">While annotating video data, you notice the annotation tool's timestamp feature occasionally jumps backward by 2 seconds after you mark a frame. This happens inconsistently - sometimes it works fine, sometimes it doesn't.</p>
+                        <p style="margin-top: 15px;"><strong>Impact:</strong> You have to double-check every annotation, slowing you down significantly. Other annotators might not notice and submit incorrect timestamps.</p>
+                    </div>
+
+                    <div class="question">
+                        <h3>QUESTION 4:</h3>
+                        <p>Draft a bug report including:</p>
+                        <ul style="margin: 10px 0 10px 25px; line-height: 1.8;">
+                            <li>Steps to reproduce</li>
+                            <li>Expected vs actual behavior</li>
+                            <li>Impact assessment</li>
+                            <li>Suggested workaround (if any)</li>
+                        </ul>
+                        <textarea id="sim-q4" placeholder="Write your bug report here..."></textarea>
+                        <button class="btn" onclick="evaluateAnswer('sim-q4', 4)">Submit Answer</button>
+                    </div>
+
+                    <div id="feedback-4" class="feedback">
+                        <h4>Feedback:</h4>
+                        <div class="score" id="score-4"></div>
+                        <div id="feedback-text-4"></div>
+                        <button class="btn" onclick="showFinalResults()">See Final Results →</button>
+                    </div>
+                </div>
+
+                <!-- Final Results -->
+                <div id="final-results" style="display:none;">
+                    <div class="summary">
+                        <h3>Simulation Complete</h3>
+                        <div class="score" id="final-score"></div>
+                        <div id="final-assessment"></div>
+
+                        <div class="key-points">
+                            <h4>Amazon Leadership Principles to Emphasize in Your Interview:</h4>
+                            <ul>
+                                <li><strong>Customer Obsession:</strong> Always think about end users (Amazon customers) when creating training data</li>
+                                <li><strong>Dive Deep:</strong> Investigate issues thoroughly, don't make assumptions</li>
+                                <li><strong>Have Backbone; Disagree and Commit:</strong> Question ambiguous guidelines, but execute once decision is made</li>
+                                <li><strong>Deliver Results:</strong> Focus on output quality and efficiency</li>
+                                <li><strong>Learn and Be Curious:</strong> Continuously improve your annotation skills</li>
+                                <li><strong>Insist on the Highest Standards:</strong> Don't compromise on data quality</li>
+                            </ul>
+                        </div>
+
+                        <div class="amazon-principle">
+                            <strong>Remember:</strong> Amazon values both technical skills AND the ability to make sound judgments with incomplete information. Always explain your reasoning!
+                        </div>
+
+                        <button class="btn" onclick="resetSimulation()">Start Over</button>
+                        <button class="btn btn-secondary" onclick="showSection('main-menu')">Back to Menu</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide Section -->
+            <div id="guide" class="section">
+                <button class="btn back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+                <h2>Role-Specific Guide</h2>
+
+                <div class="summary">
+                    <h3>Key Skills for Agentic AI Teacher Role</h3>
+
+                    <div class="key-points">
+                        <h4>1. Multi-Modal Data Annotation</h4>
+                        <ul>
+                            <li><strong>Text:</strong> Write clear, grammatically correct content in various styles (formal, casual, technical)</li>
+                            <li><strong>Image:</strong> Label objects, regions, and relationships accurately</li>
+                            <li><strong>Video:</strong> Mark timestamps, actions, and events precisely</li>
+                            <li><strong>Quality:</strong> Maintain consistency across modalities</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>2. Writing with Style Variations</h4>
+                        <ul>
+                            <li><strong>Formal:</strong> Professional tone, complete sentences, technical accuracy</li>
+                            <li><strong>Casual:</strong> Conversational, contractions, friendly language</li>
+                            <li><strong>Technical:</strong> Precise terminology, detailed specifications, industry jargon</li>
+                            <li><strong>Creative:</strong> Engaging, descriptive, storytelling elements</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Example - Same message, different styles:</strong></p>
+                        <p style="margin-top: 10px;"><em>Formal:</em> "The product delivery is scheduled for Tuesday, March 15th, between 9:00 AM and 5:00 PM."</p>
+                        <p style="margin-top: 5px;"><em>Casual:</em> "Hey! Your package is coming this Tuesday (March 15th) sometime between 9 AM and 5 PM."</p>
+                        <p style="margin-top: 5px;"><em>Technical:</em> "Delivery window: 2024-03-15T09:00:00Z to 2024-03-15T17:00:00Z, tracking enabled."</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>3. Python/SQL for Automation</h4>
+                        <p><strong>Common tasks you'll automate:</strong></p>
+                        <ul>
+                            <li>Data validation (checking for missing fields, format errors)</li>
+                            <li>Pattern detection (identifying similar samples)</li>
+                            <li>Quality metrics calculation (inter-annotator agreement)</li>
+                            <li>Report generation (daily/weekly annotation statistics)</li>
+                        </ul>
+
+                        <div class="code-example">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code># Example: Validate annotation completeness
+import pandas as pd
+
+df = pd.read_csv('annotations.csv')
+
+# Check for missing required fields
+required_fields = ['text', 'category', 'entities']
+for field in required_fields:
+    missing = df[field].isna().sum()
+    print(f"{field}: {missing} missing ({missing/len(df)*100:.1f}%)")
+
+# Flag low-confidence annotations
+low_conf = df[df['confidence'] < 0.7]
+print(f"Low confidence samples: {len(low_conf)}")</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>4. Handling Ambiguity</h4>
+                        <p><strong>Decision-making framework:</strong></p>
+                        <ol style="margin-left: 25px; margin-top: 10px; line-height: 1.8;">
+                            <li><strong>Review documentation:</strong> Check if guidelines address your situation</li>
+                            <li><strong>Check examples:</strong> Look at similar completed tasks</li>
+                            <li><strong>Ask questions:</strong> Reach out to leads/team when truly unclear</li>
+                            <li><strong>Make reasoned decision:</strong> If urgent, proceed with best judgment</li>
+                            <li><strong>Document your choice:</strong> Note why you chose this approach</li>
+                            <li><strong>Flag for review:</strong> Mark ambiguous cases for quality check</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>Common Interview Questions & Frameworks</h3>
+
+                    <div class="key-points">
+                        <p><strong>Q: "How do you ensure high-quality training data across multiple modalities?"</strong></p>
+                        <ul>
+                            <li><strong>Guidelines:</strong> "I follow annotation guidelines rigorously and refer to examples"</li>
+                            <li><strong>Consistency:</strong> "I maintain consistent labeling standards across text, image, and video"</li>
+                            <li><strong>Verification:</strong> "I spot-check my own work before submission"</li>
+                            <li><strong>Feedback:</strong> "I actively incorporate feedback from quality reviews"</li>
+                            <li><strong>Tools:</strong> "I use validation scripts to catch formatting errors"</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <p><strong>Q: "Give an example of handling ambiguous instructions."</strong></p>
+                        <p style="margin-top: 10px;"><em>Use the STAR method:</em></p>
+                        <ul>
+                            <li><strong>Situation:</strong> "I was annotating product descriptions where guidelines said 'be concise' but examples were detailed"</li>
+                            <li><strong>Task:</strong> "I needed to decide on the right level of detail for 500 products"</li>
+                            <li><strong>Action:</strong> "I reviewed the examples, identified the pattern (150-200 words with key features), asked my lead for confirmation, and applied it consistently"</li>
+                            <li><strong>Result:</strong> "All 500 annotations passed quality review on first submission"</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <p><strong>Q: "How would you use Python to improve annotation workflows?"</strong></p>
+                        <ul>
+                            <li><strong>Example 1:</strong> "Pre-process data to filter duplicates before annotation"</li>
+                            <li><strong>Example 2:</strong> "Automate format validation (required fields, character limits)"</li>
+                            <li><strong>Example 3:</strong> "Generate daily reports on annotation velocity and quality metrics"</li>
+                            <li><strong>Example 4:</strong> "Create sampling scripts to QA check random batches"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>Actual Interview Questions & Professional Answers</h3>
+                    <p style="margin-bottom: 20px;">These are real questions from Amazon AGI interviews. Use these frameworks to craft authentic, compelling responses.</p>
+
+                    <div class="key-points">
+                        <h4>Q1: What are you looking for in your next role?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">I'm looking for a role where I can contribute to meaningful AI advancement while developing deep expertise in training data quality. I'm particularly drawn to positions that combine technical work with problem-solving, where attention to detail directly impacts product outcomes. I want to work with a team that values continuous learning and innovation, and where I can grow from foundational annotation work into more strategic data quality initiatives. The opportunity to work with Large Language Models at scale is especially exciting because this technology is transforming how people interact with information, and I want to be part of ensuring that foundation is built on high-quality, reliable data.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q2: What had you interested in specifically applying to a role with the Artificial General Intelligence team?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">Amazon's AGI team is at the forefront of developing AI systems that will impact millions of customers globally. What excites me most is the scale and customer-centric approach. Unlike research-only environments, Amazon deploys AI solutions that real people use every day, which means the training data work directly affects customer experience. I'm also drawn to Amazon's leadership principles, particularly "Insist on the Highest Standards" and "Learn and Be Curious." The AGI team's focus on multi-modal data annotation aligns with my interest in working across different data types and formats. Additionally, Amazon's investment in responsible AI development means I'd be contributing to systems built with quality and safety as priorities, not just speed to market.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q3: What technical experience do you have regarding large data sets?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">While I'm building my experience with large-scale data annotation, I have worked with substantial datasets through [mention any relevant experience: academic projects, personal projects, data entry, quality assurance, content moderation, etc.]. I understand the importance of consistency and accuracy when working at scale because errors compound quickly. I've developed systematic approaches to handle repetitive tasks while maintaining quality, such as creating personal checklists and using validation rules. I'm also familiar with tools like Excel and Google Sheets for data management, and I've been learning Python and pandas specifically to handle larger datasets more efficiently. I understand that working with 10,000+ samples requires automation, batch processing, and statistical sampling for quality assurance rather than reviewing every single entry manually.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q4: How have you worked with Large Language Models (LLM)? How would you define an LLM in simple terms?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;"><strong>My Experience:</strong> I've used LLMs like ChatGPT, Claude, and other AI assistants for various tasks including research, writing assistance, and learning new technical concepts. This hands-on experience has given me insight into how these models respond to different prompts, where they excel, and where they struggle. I've noticed that response quality often depends on how clearly the question is framed, which has taught me the importance of precise, well-structured training data.</p>
+                        <p style="margin-top: 10px; line-height: 1.7;"><strong>Simple Definition:</strong> A Large Language Model is an AI system trained on vast amounts of text data to understand and generate human-like language. Think of it as a pattern recognition system that learned language by reading billions of examples. When you ask it a question, it predicts the most likely helpful response based on patterns it learned during training. The "large" refers to both the size of the training data and the model's complexity. The quality of an LLM's outputs is directly tied to the quality of its training data, which is why the annotation work is so critical.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q5: Are you familiar with Chain of Thought reasoning?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">Yes, Chain of Thought reasoning is a technique where an AI model breaks down complex problems into step-by-step reasoning rather than jumping directly to an answer. For example, instead of answering "What's 23 x 17?" with just "391," a Chain of Thought approach would show: "23 x 17 = 23 x (10 + 7) = 230 + 161 = 391." This intermediate reasoning makes the model's logic transparent and often improves accuracy on complex tasks. From a training data perspective, this means annotating not just the final answer but also the reasoning steps, which helps the model learn how to think through problems methodically. This is particularly important for tasks requiring multi-step logic, math, coding, or nuanced decision-making.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q6: Do you have working experience with Python? How have you used it in previous roles?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">[Adapt based on your actual experience. Here's a framework for beginners:]</p>
+                        <p style="margin-top: 10px; line-height: 1.7;">I'm actively developing my Python skills with a focus on data manipulation and automation. I've completed tutorials on pandas for data analysis and have written basic scripts for tasks like file processing, CSV manipulation, and data validation. For example, I recently created a script that validates whether text files meet specific criteria such as word count ranges and required fields. While I'm still building proficiency, I understand Python's importance for scaling annotation work efficiently. I'm comfortable with core concepts like variables, loops, functions, and reading documentation to solve problems. I learn quickly and am excited to apply Python in a production environment where I can see the real-world impact of automation on data quality workflows.</p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Q7: Do you have any research experience? If so, what was the topic of your research?</h4>
+                        <p style="margin-top: 10px; line-height: 1.7;">[Framework if you have research experience:]</p>
+                        <p style="margin-top: 10px; line-height: 1.7;">Yes, I conducted research on [topic] during [context: university, independent study, etc.]. This experience taught me how to systematically gather data, maintain rigorous documentation standards, analyze patterns, and draw evidence-based conclusions. The research process required attention to detail and consistency, similar to annotation work, because any errors in data collection would compromise the entire study. I also learned to work with ambiguous situations where the "right answer" wasn't always clear, requiring me to make reasoned judgments based on established criteria.</p>
+                        <p style="margin-top: 10px; line-height: 1.7;"><strong>[Framework if you don't have formal research experience:]</strong></p>
+                        <p style="margin-top: 10px; line-height: 1.7;">I don't have formal academic research experience, but I have a strong research mindset. I approach problems systematically by gathering information from multiple sources, evaluating credibility, synthesizing findings, and documenting my process. For example, [mention any relevant experience: investigated solutions to technical problems, conducted market research, analyzed customer feedback patterns, etc.]. I understand that annotation work requires a research-oriented mindset because you're constantly evaluating data against criteria, identifying edge cases, and making evidence-based decisions about ambiguous samples. I'm excited to develop research skills in the context of AI training data, where the findings directly improve model performance.</p>
+                    </div>
+                </div>
+
+                <div class="amazon-principle">
+                    <strong>Interview Strategy:</strong> Use the STAR method (Situation, Task, Action, Result) for behavioral questions. Always connect your answers back to customer impact and Amazon Leadership Principles. Show enthusiasm for learning and growth, not just existing expertise.
+                </div>
+            </div>
+
+            <!-- Writing Practice -->
+            <div id="writing-practice" class="section">
+                <button class="btn back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+                <h2>Writing Practice</h2>
+                <p style="margin: 15px 0;">Practice crafting professional interview answers and get immediate feedback from an AI hiring manager perspective.</p>
+
+                <div class="scenario" style="background: #f0f4f8;">
+                    <h3>How It Works</h3>
+                    <p style="margin-top: 15px; line-height: 1.8;">Enter any interview question you want to practice and your answer. The AI hiring manager will evaluate your response based on clarity, structure, relevance to the role, Amazon Leadership Principles, and professionalism. You'll receive constructive feedback and suggested sentence openers to strengthen your answers.</p>
+                </div>
+
+                <div id="writing-form">
+                    <div class="question">
+                        <h3>Enter Interview Question</h3>
+                        <textarea id="interview-question" placeholder="Example: Tell me about a time you had to learn a new technical skill quickly..." style="min-height: 80px;"></textarea>
+                    </div>
+
+                    <div class="question">
+                        <h3>Your Answer</h3>
+                        <textarea id="your-answer" placeholder="Type your answer here... Be as detailed as you'd like." style="min-height: 200px;"></textarea>
+                    </div>
+
+                    <button class="btn" onclick="evaluateWriting()">Get Feedback</button>
+                    <button class="btn btn-secondary" onclick="clearWritingForm()">Clear</button>
+                </div>
+
+                <div id="writing-feedback" class="feedback" style="display: none;">
+                    <h4>Hiring Manager Feedback</h4>
+                    <div id="writing-feedback-content"></div>
+                    <div id="model-answer-section" style="margin-top: 25px;"></div>
+                    <button class="btn" onclick="tryAgain()">Try Again</button>
+                    <button class="btn btn-secondary" onclick="resetWritingPractice()">Practice Another Question</button>
+                </div>
+
+                <div class="summary" style="margin-top: 30px;">
+                    <h3>Professional Sentence Openers by Category</h3>
+
+                    <div class="key-points">
+                        <h4>Starting Your Answer (Setting Context)</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "In my previous role as [position], I encountered a situation where...",
+                            "During my time working on [project], I was responsible for...",
+                            "I'd like to share an experience from [context] that demonstrates...",
+                            "One example that comes to mind is when I...",
+                            "To give you some context, in [timeframe/role]..."
+                        </p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Describing Challenges</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "The main challenge was that...",
+                            "What made this particularly complex was...",
+                            "I identified several obstacles, including...",
+                            "The difficulty stemmed from...",
+                            "We faced a constraint in that..."
+                        </p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Explaining Your Approach</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "My approach was to first...",
+                            "I tackled this by breaking it down into...",
+                            "I prioritized [action] because...",
+                            "To address this, I systematically...",
+                            "I collaborated with [team/person] to...",
+                            "I researched [topic] and applied..."
+                        </p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Showing Results & Impact</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "As a result, we achieved...",
+                            "This approach led to a [percentage] improvement in...",
+                            "The outcome was that...",
+                            "Ultimately, this resulted in...",
+                            "The impact was measurable: we saw...",
+                            "This experience taught me that..."
+                        </p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Connecting to Role/Company</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "This experience is directly relevant to this role because...",
+                            "I'm excited to apply this skill at Amazon by...",
+                            "This aligns with Amazon's principle of [Leadership Principle] in that...",
+                            "I see parallels between this experience and the challenges of...",
+                            "Working with the AGI team, I would leverage this by..."
+                        </p>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Expressing Learning & Growth</h4>
+                        <p style="margin-top: 10px; line-height: 1.8;">
+                            "While I'm still developing my skills in [area], I've made progress by...",
+                            "I recognize I have room to grow in [area], which is why I'm...",
+                            "This experience taught me the importance of...",
+                            "I'm actively working to improve by...",
+                            "Though I'm new to [field], I bring transferable skills such as..."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <h4>Tips for Stronger Answers</h4>
+                    <p style="margin-top: 10px; line-height: 1.8;">
+                        Use the STAR method (Situation, Task, Action, Result) to structure behavioral questions. Be specific with numbers and outcomes when possible (improved efficiency by 30 percent, processed 500 samples). Connect your experience to Amazon Leadership Principles naturally. Show your thought process, not just the end result. Be honest about being new to the field while emphasizing transferable skills and enthusiasm. Keep answers focused, aim for 1-2 minutes when spoken aloud.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Practice Exercises -->
+            <div id="practice" class="section">
+                <button class="btn back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+                <h2>Practice Exercises</h2>
+                <p style="margin: 15px 0;">Build your Python and SQL skills with these LeetCode-style coding problems. Each problem is beginner-friendly and relevant to data annotation and AI training workflows.</p>
+
+                <div class="summary">
+                    <h3>Choose a Coding Problem</h3>
+
+                    <h4 style="margin-top: 20px; color: #6a8ca8;">Python Exercises (1-10)</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                        <button class="btn" onclick="showPracticeExercise(1)" style="margin: 0;">1. Validate Labels (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(2)" style="margin: 0;">2. Remove Duplicates (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(3)" style="margin: 0;">3. Count Words (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(4)" style="margin: 0;">4. Merge Sorted Lists (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(5)" style="margin: 0;">5. Find Top K Frequent (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(6)" style="margin: 0;">6. Validate JSON (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(7)" style="margin: 0;">7. Text Similarity (Hard)</button>
+                        <button class="btn" onclick="showPracticeExercise(8)" style="margin: 0;">8. Batch Processor (Hard)</button>
+                        <button class="btn" onclick="showPracticeExercise(9)" style="margin: 0;">9. LRU Cache (Expert)</button>
+                        <button class="btn" onclick="showPracticeExercise(10)" style="margin: 0;">10. Multi-threaded Parser (Expert)</button>
+                    </div>
+
+                    <h4 style="margin-top: 25px; color: #6a8ca8;">SQL Exercises (11-20)</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                        <button class="btn" onclick="showPracticeExercise(11)" style="margin: 0;">11. Query Annotations (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(12)" style="margin: 0;">12. Annotator Stats (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(13)" style="margin: 0;">13. Join Tables (Easy)</button>
+                        <button class="btn" onclick="showPracticeExercise(14)" style="margin: 0;">14. Daily Metrics (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(15)" style="margin: 0;">15. Ranking Annotators (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(16)" style="margin: 0;">16. Moving Average (Medium)</button>
+                        <button class="btn" onclick="showPracticeExercise(17)" style="margin: 0;">17. Self-Join Analysis (Hard)</button>
+                        <button class="btn" onclick="showPracticeExercise(18)" style="margin: 0;">18. Recursive Query (Hard)</button>
+                        <button class="btn" onclick="showPracticeExercise(19)" style="margin: 0;">19. Complex Aggregation (Expert)</button>
+                        <button class="btn" onclick="showPracticeExercise(20)" style="margin: 0;">20. Window Functions (Expert)</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 1: Python - Validate Text Labels -->
+                <div id="practice-ex-1" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 1: Validate Text Labels (Easy)</h3>
+                        <p style="margin-top: 15px;">You're working on a text annotation project and need to validate user-submitted labels before they're added to the training dataset.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>is_valid_label(label)</code> that returns <code>True</code> if a label is valid, <code>False</code> otherwise.</p>
+
+                        <p style="margin-top: 15px;"><strong>Valid label requirements:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>Length between 3 and 50 characters</li>
+                            <li>Contains only letters, numbers, spaces, and underscores</li>
+                            <li>Does not start or end with a space</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: "Positive_Sentiment"
+Output: True
+
+Input: "ab"
+Output: False (too short)
+
+Input: " Invalid Label "
+Output: False (starts/ends with space)
+
+Input: "Label@123"
+Output: False (contains @)</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>1 ≤ label.length ≤ 100</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q1" placeholder="def is_valid_label(label):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(1)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-1" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-1"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-1').style.display='none'; document.getElementById('practice-q1').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 2: Python - Clean Data List -->
+                <div id="practice-ex-2" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 2: Remove Duplicate Annotations (Easy)</h3>
+                        <p style="margin-top: 15px;">You're processing a list of text annotations collected from multiple annotators. Some annotations appear multiple times and need to be removed while preserving the original order of first occurrence.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>remove_duplicates(annotations)</code> that removes duplicate strings while keeping the first occurrence of each unique annotation.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: ["cat", "dog", "cat", "bird", "dog", "fish"]
+Output: ["cat", "dog", "bird", "fish"]
+
+Input: ["positive", "negative", "neutral", "positive"]
+Output: ["positive", "negative", "neutral"]
+
+Input: []
+Output: []</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>0 ≤ annotations.length ≤ 1000</li>
+                            <li>Each annotation is a non-empty string</li>
+                            <li>Preserve the order of first occurrence</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Consider using a set to track seen items efficiently.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q2" placeholder="def remove_duplicates(annotations):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(2)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-2" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-2"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-2').style.display='none'; document.getElementById('practice-q2').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 3: Python - Count Words -->
+                <div id="practice-ex-3" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 3: Count Word Frequency (Easy)</h3>
+                        <p style="margin-top: 15px;">You're analyzing text data to find the most common words used in customer feedback annotations.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>count_words(text)</code> that returns a dictionary with word counts. Words should be case-insensitive and punctuation should be ignored.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: "Hello world! Hello Python."
+Output: {"hello": 2, "world": 1, "python": 1}
+
+Input: "The quick brown fox jumps over the lazy dog"
+Output: {"the": 2, "quick": 1, "brown": 1, "fox": 1, "jumps": 1, "over": 1, "lazy": 1, "dog": 1}
+
+Input: ""
+Output: {}</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>0 ≤ text.length ≤ 10000</li>
+                            <li>Text contains only letters, spaces, and basic punctuation</li>
+                            <li>Words are separated by spaces</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q3" placeholder="def count_words(text):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(3)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-3" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-3"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-3').style.display='none'; document.getElementById('practice-q3').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 4: Python - Merge Sorted Lists -->
+                <div id="practice-ex-4" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 4: Merge Sorted Annotation Lists (Medium)</h3>
+                        <p style="margin-top: 15px;">You have two sorted lists of timestamps from different annotation batches. Merge them into a single sorted list efficiently.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>merge_sorted(list1, list2)</code> that merges two sorted lists into one sorted list.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: list1 = [1, 3, 5, 7], list2 = [2, 4, 6, 8]
+Output: [1, 2, 3, 4, 5, 6, 7, 8]
+
+Input: list1 = [1, 2, 10], list2 = [3, 4, 5]
+Output: [1, 2, 3, 4, 5, 10]
+
+Input: list1 = [], list2 = [1, 2, 3]
+Output: [1, 2, 3]</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>0 ≤ list1.length, list2.length ≤ 1000</li>
+                            <li>Both lists are sorted in ascending order</li>
+                            <li>Lists contain integers</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Challenge:</strong> Solve in O(n + m) time without using built-in sort functions.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q4" placeholder="def merge_sorted(list1, list2):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(4)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-4" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-4"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-4').style.display='none'; document.getElementById('practice-q4').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 5: Python - Top K Frequent -->
+                <div id="practice-ex-5" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 5: Find Top K Frequent Labels (Medium)</h3>
+                        <p style="margin-top: 15px;">You need to identify the most frequently used annotation labels from a large dataset to prioritize training focus areas.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>top_k_frequent(labels, k)</code> that returns the k most frequent labels. If multiple labels have the same frequency, return any k of them.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: labels = ["positive", "negative", "positive", "neutral", "positive", "negative"], k = 2
+Output: ["positive", "negative"]
+
+Input: labels = ["cat", "dog", "cat", "bird", "dog", "cat"], k = 1
+Output: ["cat"]
+
+Input: labels = ["a", "b", "c"], k = 2
+Output: ["a", "b"] (or ["a", "c"] or ["b", "c"])</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>1 ≤ labels.length ≤ 10000</li>
+                            <li>1 ≤ k ≤ number of unique labels</li>
+                            <li>Each label is a non-empty string</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use Counter from collections module or a dictionary with sorting.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q5" placeholder="def top_k_frequent(labels, k):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(5)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-5" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-5"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-5').style.display='none'; document.getElementById('practice-q5').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 6: Python - Validate JSON -->
+                <div id="practice-ex-6" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 6: Validate JSON Structure (Medium)</h3>
+                        <p style="margin-top: 15px;">You're receiving annotation data in JSON format and need to validate that required fields exist and have correct types before processing.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>validate_annotation(data)</code> that validates a dictionary has the required structure for an annotation record.</p>
+
+                        <p style="margin-top: 15px;"><strong>Required Structure:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>"id": integer (positive)</li>
+                            <li>"text": non-empty string</li>
+                            <li>"labels": list of strings (non-empty)</li>
+                            <li>"quality_score": integer between 1-10</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: {"id": 1, "text": "example", "labels": ["positive"], "quality_score": 8}
+Output: True
+
+Input: {"id": -1, "text": "example", "labels": ["positive"], "quality_score": 8}
+Output: False (negative id)
+
+Input: {"id": 1, "text": "", "labels": ["positive"], "quality_score": 8}
+Output: False (empty text)
+
+Input: {"id": 1, "text": "example", "labels": [], "quality_score": 8}
+Output: False (empty labels list)</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>Input is always a dictionary</li>
+                            <li>Return False if any required field is missing or invalid</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q6" placeholder="def validate_annotation(data):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(6)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-6" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-6"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-6').style.display='none'; document.getElementById('practice-q6').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 7: Python - Text Similarity -->
+                <div id="practice-ex-7" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 7: Calculate Text Similarity Score (Hard)</h3>
+                        <p style="margin-top: 15px;">You need to find similar annotations to identify potential duplicates or related content. Implement a Jaccard similarity metric based on word sets.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>jaccard_similarity(text1, text2)</code> that calculates the Jaccard similarity coefficient between two texts. Formula: |A ∩ B| / |A ∪ B|</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Input: text1 = "the quick brown fox", text2 = "the lazy brown dog"
+Output: 0.4 (2 common words out of 5 unique words)
+
+Input: text1 = "hello world", text2 = "hello world"
+Output: 1.0 (identical)
+
+Input: text1 = "cat", text2 = "dog"
+Output: 0.0 (no overlap)
+
+Input: text1 = "", text2 = ""
+Output: 0.0</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>0 ≤ text length ≤ 10000</li>
+                            <li>Case-insensitive comparison</li>
+                            <li>Ignore punctuation</li>
+                            <li>Return result rounded to 2 decimal places</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Convert texts to word sets and use set operations for intersection and union.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q7" placeholder="def jaccard_similarity(text1, text2):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(7)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-7" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-7"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-7').style.display='none'; document.getElementById('practice-q7').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 8: Python - Batch Processor -->
+                <div id="practice-ex-8" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 8: Batch Processing with Error Handling (Hard)</h3>
+                        <p style="margin-top: 15px;">You're processing large batches of annotations and need to handle errors gracefully while tracking success/failure rates.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>process_batch(items, process_func)</code> that processes a list of items using a given function. Return a dictionary with "success", "failed", and "results" lists.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">def validate(x):
+    if x < 0:
+        raise ValueError("Negative not allowed")
+    return x * 2
+
+Input: items = [1, 2, -3, 4, -5], process_func = validate
+Output: {
+    "success": [1, 2, 4],
+    "failed": [-3, -5],
+    "results": [2, 4, 8]
+}</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>0 ≤ items.length ≤ 10000</li>
+                            <li>process_func may raise any exception</li>
+                            <li>Continue processing remaining items after errors</li>
+                            <li>Maintain order of successful results</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use try-except to catch exceptions and continue processing.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q8" placeholder="def process_batch(items, process_func):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(8)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-8" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-8"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-8').style.display='none'; document.getElementById('practice-q8').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 9: Python - LRU Cache -->
+                <div id="practice-ex-9" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 9: LRU Cache Implementation (Expert)</h3>
+                        <p style="margin-top: 15px;">Implement a Least Recently Used (LRU) cache to store frequently accessed annotation data with O(1) get and put operations.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Implement a class <code>LRUCache</code> with methods <code>get(key)</code> and <code>put(key, value)</code>. When capacity is exceeded, remove the least recently used item.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">cache = LRUCache(2)
+cache.put(1, "one")
+cache.put(2, "two")
+cache.get(1)         # returns "one"
+cache.put(3, "three") # evicts key 2
+cache.get(2)         # returns None (not found)
+cache.get(3)         # returns "three"</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>1 ≤ capacity ≤ 1000</li>
+                            <li>get(key) returns value if exists, None otherwise</li>
+                            <li>put(key, value) inserts or updates key</li>
+                            <li>Both operations must be O(1) time complexity</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use OrderedDict or a combination of dictionary and doubly linked list.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q9" placeholder="class LRUCache:
+    def __init__(self, capacity):
+        # Initialize cache
+        pass
+
+    def get(self, key):
+        # Get value
+        pass
+
+    def put(self, key, value):
+        # Put value
+        pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(9)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-9" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-9"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-9').style.display='none'; document.getElementById('practice-q9').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 10: Python - Multi-threaded Parser -->
+                <div id="practice-ex-10" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 10: Multi-threaded Data Parser (Expert)</h3>
+                        <p style="margin-top: 15px;">Parse large annotation files efficiently using multiple threads. Implement thread-safe data collection and progress tracking.</p>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a function <code>parallel_parse(files, parse_func, num_threads=4)</code> that parses multiple files concurrently and returns combined results.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">def parse_file(filename):
+    # Simulate parsing that returns list of items
+    return [f"item_from_{filename}"]
+
+Input: files = ["file1.txt", "file2.txt", "file3.txt"], parse_func = parse_file
+Output: ["item_from_file1.txt", "item_from_file2.txt", "item_from_file3.txt"]</pre>
+
+                        <p style="margin-top: 15px;"><strong>Constraints:</strong></p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>1 ≤ files.length ≤ 100</li>
+                            <li>parse_func returns a list of items</li>
+                            <li>Results must be thread-safe</li>
+                            <li>Handle exceptions gracefully per file</li>
+                            <li>Order of results doesn't matter</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use ThreadPoolExecutor from concurrent.futures module.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q10" placeholder="def parallel_parse(files, parse_func, num_threads=4):
+    # Write your solution here
+    pass"></textarea>
+                        <button class="btn" onclick="evaluatePractice(10)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-10" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-10"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-10').style.display='none'; document.getElementById('practice-q10').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 11: SQL - Query Annotations -->
+                <div id="practice-ex-11" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 11: Query High-Quality Annotations (Easy)</h3>
+                        <p style="margin-top: 15px;">You're managing a database of text annotations for AI training. You need to find all high-quality annotations for review.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
+| created_date  | date         |
++---------------+--------------+
+id is the primary key</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query to select all annotations where the quality_score is 8 or higher, ordered by quality_score (highest first), then by created_date (most recent first).</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Input:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+------------------+--------------+---------------+--------------+
+| id | text             | annotator_id | quality_score | created_date |
++----+------------------+--------------+---------------+--------------+
+| 1  | "positive review"| 101          | 9             | 2025-01-15   |
+| 2  | "neutral tone"   | 102          | 7             | 2025-01-16   |
+| 3  | "negative sentiment"| 101       | 10            | 2025-01-14   |
+| 4  | "mixed feelings" | 103          | 8             | 2025-01-17   |
++----+------------------+--------------+---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Expected Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+---------------------+--------------+---------------+--------------+
+| id | text                | annotator_id | quality_score | created_date |
++----+---------------------+--------------+---------------+--------------+
+| 3  | "negative sentiment"| 101          | 10            | 2025-01-14   |
+| 1  | "positive review"   | 101          | 9             | 2025-01-15   |
+| 4  | "mixed feelings"    | 103          | 8             | 2025-01-17   |
++----+---------------------+--------------+---------------+--------------+</pre>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q11" placeholder="SELECT ...
+FROM annotations
+WHERE ...
+ORDER BY ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(11)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-11" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-11"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-11').style.display='none'; document.getElementById('practice-q11').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 12: SQL - Training Data Stats -->
+                <div id="practice-ex-12" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 12: Annotator Performance Statistics (Easy)</h3>
+                        <p style="margin-top: 15px;">You need to generate a report showing how many annotations each annotator has completed and their average quality score.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
+| created_date  | date         |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query to show each <code>annotator_id</code>, the total count of their annotations, and their average quality score (rounded to 2 decimal places). Only include annotators with at least 3 annotations. Order by average quality score descending.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Input:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+------------------+--------------+---------------+--------------+
+| id | text             | annotator_id | quality_score | created_date |
++----+------------------+--------------+---------------+--------------+
+| 1  | "text 1"         | 101          | 9             | 2025-01-15   |
+| 2  | "text 2"         | 101          | 8             | 2025-01-16   |
+| 3  | "text 3"         | 101          | 10            | 2025-01-14   |
+| 4  | "text 4"         | 102          | 7             | 2025-01-17   |
+| 5  | "text 5"         | 102          | 6             | 2025-01-18   |
+| 6  | "text 6"         | 103          | 9             | 2025-01-19   |
+| 7  | "text 7"         | 103          | 9             | 2025-01-20   |
+| 8  | "text 8"         | 103          | 8             | 2025-01-21   |
++----+------------------+--------------+---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Expected Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+--------------+----------------+-------------------+
+| annotator_id | total_annotations | avg_quality    |
++--------------+----------------+-------------------+
+| 101          | 3              | 9.00              |
+| 103          | 3              | 8.67              |
++--------------+----------------+-------------------+
+(Note: annotator_id 102 has only 2 annotations, so excluded)</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use GROUP BY, COUNT, AVG, HAVING, and ROUND functions.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q12" placeholder="SELECT
+    annotator_id,
+    ...
+FROM annotations
+GROUP BY ...
+HAVING ...
+ORDER BY ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(12)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-12" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-12"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-12').style.display='none'; document.getElementById('practice-q12').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 13: SQL - Join Tables -->
+                <div id="practice-ex-13" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 13: Join Annotators and Annotations (Easy)</h3>
+                        <p style="margin-top: 15px;">You need to create a report showing annotation details along with annotator names.</p>
+
+                        <p style="margin-top: 15px;"><strong>Tables:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Table: annotations
++---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
++---------------+--------------+
+
+Table: annotators
++---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| name          | varchar      |
+| department    | varchar      |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query to show annotation id, text, quality_score, and annotator name for all annotations. Order by quality_score descending.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+------------------+---------------+----------------+
+| id | text             | quality_score | annotator_name |
++----+------------------+---------------+----------------+
+| 1  | "positive review"| 10            | John Doe       |
+| 2  | "neutral tone"   | 8             | Jane Smith     |
++----+------------------+---------------+----------------+</pre>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q13" placeholder="SELECT ...
+FROM annotations
+JOIN annotators ON ...
+ORDER BY ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(13)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-13" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-13"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-13').style.display='none'; document.getElementById('practice-q13').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 14: SQL - Daily Metrics -->
+                <div id="practice-ex-14" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 14: Daily Annotation Metrics (Medium)</h3>
+                        <p style="margin-top: 15px;">Generate a daily report showing the number of annotations and average quality score for each day.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
+| created_date  | date         |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query to show created_date, total number of annotations, and average quality score for each day. Only include days with more than 5 annotations. Order by date descending.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+--------------+------------------+-------------+
+| created_date | total_annotations| avg_quality |
++--------------+------------------+-------------+
+| 2025-01-20   | 15               | 8.5         |
+| 2025-01-19   | 12               | 9.2         |
+| 2025-01-18   | 8                | 7.8         |
++--------------+------------------+-------------+</pre>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q14" placeholder="SELECT
+    created_date,
+    ...
+FROM annotations
+GROUP BY ...
+HAVING ...
+ORDER BY ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(14)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-14" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-14"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-14').style.display='none'; document.getElementById('practice-q14').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 15: SQL - Ranking Annotators -->
+                <div id="practice-ex-15" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 15: Rank Annotators by Performance (Medium)</h3>
+                        <p style="margin-top: 15px;">Create a leaderboard ranking annotators by their average quality score using window functions.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query using RANK() to show annotator_id, their average quality score, total annotations, and their rank based on average quality. Only include annotators with at least 5 annotations.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+--------------+-------------+------------------+------+
+| annotator_id | avg_quality | total_annotations| rank |
++--------------+-------------+------------------+------+
+| 101          | 9.5         | 20               | 1    |
+| 103          | 9.2         | 15               | 2    |
+| 102          | 8.8         | 18               | 3    |
++--------------+-------------+------------------+------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use a CTE or subquery to calculate aggregates first, then apply RANK() window function.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q15" placeholder="WITH annotator_stats AS (
+    SELECT ...
+)
+SELECT
+    *,
+    RANK() OVER (ORDER BY ...) as rank
+FROM annotator_stats"></textarea>
+                        <button class="btn" onclick="evaluatePractice(15)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-15" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-15"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-15').style.display='none'; document.getElementById('practice-q15').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 16: SQL - Moving Average -->
+                <div id="practice-ex-16" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 16: Calculate 7-Day Moving Average (Medium)</h3>
+                        <p style="margin-top: 15px;">Calculate a 7-day moving average of quality scores to identify quality trends over time.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>daily_quality</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| date          | date         |
+| avg_quality   | decimal(3,2) |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query to calculate a 7-day moving average of avg_quality for each date. Include the current day and 6 preceding days.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+------------+-------------+------------------+
+| date       | avg_quality | moving_avg_7day  |
++------------+-------------+------------------+
+| 2025-01-20 | 8.5         | 8.3              |
+| 2025-01-19 | 8.2         | 8.1              |
+| 2025-01-18 | 8.0         | 8.0              |
++------------+-------------+------------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use window function with ROWS BETWEEN 6 PRECEDING AND CURRENT ROW.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q16" placeholder="SELECT
+    date,
+    avg_quality,
+    AVG(...) OVER (ORDER BY ... ROWS BETWEEN ...) as moving_avg_7day
+FROM daily_quality
+ORDER BY date DESC"></textarea>
+                        <button class="btn" onclick="evaluatePractice(16)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-16" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-16"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-16').style.display='none'; document.getElementById('practice-q16').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 17: SQL - Self-Join Analysis -->
+                <div id="practice-ex-17" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 17: Find Annotation Pairs (Hard)</h3>
+                        <p style="margin-top: 15px;">Find pairs of annotations from the same annotator where one has significantly better quality than the other (difference >= 3 points).</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| text          | varchar      |
+| annotator_id  | int          |
+| quality_score | int          |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a SQL query using self-join to find pairs of annotations from the same annotator where quality_score difference is >= 3. Show annotator_id, low_quality_id, high_quality_id, and score_difference.</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+--------------+----------------+-----------------+------------------+
+| annotator_id | low_quality_id | high_quality_id | score_difference |
++--------------+----------------+-----------------+------------------+
+| 101          | 5              | 8               | 4                |
+| 102          | 3              | 7               | 3                |
++--------------+----------------+-----------------+------------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Self-join the annotations table with conditions on annotator_id and quality_score difference.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q17" placeholder="SELECT
+    a1.annotator_id,
+    a1.id as low_quality_id,
+    a2.id as high_quality_id,
+    ...
+FROM annotations a1
+JOIN annotations a2 ON ...
+WHERE ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(17)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-17" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-17"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-17').style.display='none'; document.getElementById('practice-q17').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 18: SQL - Recursive Query -->
+                <div id="practice-ex-18" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 18: Hierarchical Annotation Categories (Hard)</h3>
+                        <p style="margin-top: 15px;">Your annotation system has hierarchical categories. Use a recursive CTE to find all subcategories under a parent category.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>categories</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| Column Name   | Type         |
++---------------+--------------+
+| id            | int          |
+| name          | varchar      |
+| parent_id     | int (nullable)|
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Example Data:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+------------------+-----------+
+| id | name             | parent_id |
++----+------------------+-----------+
+| 1  | Text             | NULL      |
+| 2  | Sentiment        | 1         |
+| 3  | Entity           | 1         |
+| 4  | Positive         | 2         |
+| 5  | Negative         | 2         |
++----+------------------+-----------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a recursive CTE to find all subcategories under "Text" (id=1), including the level/depth in the hierarchy.</p>
+
+                        <p style="margin-top: 15px;"><strong>Expected Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+----+------------------+-------+
+| id | name             | level |
++----+------------------+-------+
+| 1  | Text             | 0     |
+| 2  | Sentiment        | 1     |
+| 3  | Entity           | 1     |
+| 4  | Positive         | 2     |
+| 5  | Negative         | 2     |
++----+------------------+-------+</pre>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q18" placeholder="WITH RECURSIVE category_tree AS (
+    -- Base case
+    SELECT id, name, 0 as level
+    FROM categories
+    WHERE id = 1
+
+    UNION ALL
+
+    -- Recursive case
+    SELECT ...
+)
+SELECT * FROM category_tree"></textarea>
+                        <button class="btn" onclick="evaluatePractice(18)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-18" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-18"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-18').style.display='none'; document.getElementById('practice-q18').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 19: SQL - Complex Aggregation -->
+                <div id="practice-ex-19" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 19: Multi-Level Quality Analysis (Expert)</h3>
+                        <p style="margin-top: 15px;">Create a comprehensive quality report showing overall stats, department stats, and individual annotator stats all in one query.</p>
+
+                        <p style="margin-top: 15px;"><strong>Tables:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">Table: annotations
++---------------+--------------+
+| id            | int          |
+| annotator_id  | int          |
+| quality_score | int          |
++---------------+--------------+
+
+Table: annotators
++---------------+--------------+
+| id            | int          |
+| name          | varchar      |
+| department    | varchar      |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a query to show:</p>
+                        <ul style="margin: 10px 0 10px 35px; line-height: 1.8;">
+                            <li>Department name</li>
+                            <li>Annotator name (or "DEPT_TOTAL" for department aggregate)</li>
+                            <li>Average quality score</li>
+                            <li>Percentage difference from department average</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+------------+------------------+-------------+------------------+
+| department | annotator_name   | avg_quality | pct_vs_dept_avg  |
++------------+------------------+-------------+------------------+
+| Data       | DEPT_TOTAL       | 8.5         | 0.0              |
+| Data       | John Doe         | 9.0         | +5.9             |
+| Data       | Jane Smith       | 8.0         | -5.9             |
++------------+------------------+-------------+------------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use GROUP BY ROLLUP or GROUPING SETS with window functions.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q19" placeholder="WITH dept_stats AS (
+    SELECT ...
+),
+annotator_stats AS (
+    SELECT ...
+)
+SELECT ... FROM ..."></textarea>
+                        <button class="btn" onclick="evaluatePractice(19)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-19" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-19"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-19').style.display='none'; document.getElementById('practice-q19').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercise 20: SQL - Advanced Window Functions -->
+                <div id="practice-ex-20" style="display:none;">
+                    <div class="scenario">
+                        <h3>Problem 20: Identify Quality Streaks (Expert)</h3>
+                        <p style="margin-top: 15px;">Find annotators who have consecutive annotations with quality scores above 8. Calculate streak length and identify the longest streaks.</p>
+
+                        <p style="margin-top: 15px;"><strong>Table:</strong> <code>annotations</code></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+---------------+--------------+
+| id            | int          |
+| annotator_id  | int          |
+| quality_score | int          |
+| created_at    | timestamp    |
++---------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Task:</strong> Write a query using LAG/LEAD and ROW_NUMBER to identify quality streaks. Show annotator_id, streak_start_id, streak_end_id, and streak_length for all streaks of 3+ consecutive high-quality annotations (score > 8).</p>
+
+                        <p style="margin-top: 15px;"><strong>Example Output:</strong></p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">+--------------+----------------+--------------+--------------+
+| annotator_id | streak_start_id| streak_end_id| streak_length|
++--------------+----------------+--------------+--------------+
+| 101          | 15             | 20           | 6            |
+| 102          | 8              | 11           | 4            |
+| 101          | 25             | 27           | 3            |
++--------------+----------------+--------------+--------------+</pre>
+
+                        <p style="margin-top: 15px;"><strong>Hint:</strong> Use window functions to detect when streaks start/end, then group consecutive high-quality annotations.</p>
+                    </div>
+
+                    <div class="question">
+                        <textarea id="practice-q20" placeholder="WITH quality_flags AS (
+    SELECT
+        *,
+        CASE WHEN quality_score > 8 THEN 1 ELSE 0 END as is_high_quality,
+        LAG(...) OVER (...) as prev_quality
+    FROM annotations
+),
+streaks AS (
+    SELECT ...
+)
+SELECT ... FROM streaks WHERE streak_length >= 3"></textarea>
+                        <button class="btn" onclick="evaluatePractice(20)">Submit Solution</button>
+                    </div>
+
+                    <div id="practice-feedback-20" class="feedback">
+                        <h4>Solution:</h4>
+                        <div id="practice-feedback-text-20"></div>
+                        <button class="btn" onclick="document.getElementById('practice-ex-20').style.display='none'; document.getElementById('practice-q20').value='';">Try Another Exercise</button>
+                    </div>
+                </div>
+
+                <div class="amazon-principle" style="margin-top: 25px;">
+                    <strong>Tip:</strong> Practice these coding exercises to build your Python and SQL skills. The difficulty progresses from Easy to Expert within each section. Try to solve each problem before viewing the solution.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        let questionsAnswered = 0;
+        const totalQuestions = 4;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function evaluateAnswer(textareaId, questionNum) {
+            const answer = document.getElementById(textareaId).value.toLowerCase();
+            let score = 0;
+            let feedback = '';
+
+            if (questionNum === 1) {
+                // Handling Ambiguity Question
+                const keywords = {
+                    'documentation': 3, 'guideline': 2, 'example': 2,
+                    'ask': 3, 'question': 2, 'clarify': 3, 'lead': 2,
+                    'decision': 2, 'reasoning': 2, 'document': 2,
+                    'flag': 2, 'review': 2, 'thorough': 2,
+                    'accurate': 2, 'customer': 2
+                };
+
+                for (const [keyword, points] of Object.entries(keywords)) {
+                    if (answer.includes(keyword)) {
+                        score += points;
+                    }
+                }
+                score = Math.min(score, 10);
+
+                feedback = `
+                    <p><strong>Strong answer demonstrates:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li><strong>Dive Deep:</strong> Check documentation and existing examples first</li>
+                        <li><strong>Bias for Action:</strong> Don't stay blocked—seek clarification from lead/team</li>
+                        <li><strong>Sound Judgment:</strong> If urgent, make reasoned decision with 8 steps (accurate > brevity)</li>
+                        <li><strong>Documentation:</strong> Note your reasoning for future reference</li>
+                        <li><strong>Customer Obsession:</strong> Prioritize accuracy—customers need complete instructions</li>
+                        <li><strong>Have Backbone:</strong> Respectfully question "concise" if it compromises quality</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><em>Amazon values annotators who think critically, not just follow blindly!</em></p>
+                `;
+
+            } else if (questionNum === 2) {
+                // Writing Style Question
+                const casualMarkers = {
+                    'you': 1, 'your': 1, 'hey': 2, 'awesome': 2,
+                    'super': 1, 'really': 1, 'great': 1, 'love': 1,
+                    'want': 1, 'need': 1, 'perfect': 1, 'get': 1,
+                    'check out': 2, 'gonna': 2, 'contraction': 2
+                };
+
+                let hasCasualTone = false;
+                for (const marker in casualMarkers) {
+                    if (answer.includes(marker)) {
+                        score += casualMarkers[marker];
+                        hasCasualTone = true;
+                    }
+                }
+
+                // Check for explanation
+                if (answer.includes('casual') || answer.includes('friendly') || answer.includes('conversational')) {
+                    score += 3;
+                }
+                if (answer.includes('explain') || answer.includes('because') || answer.includes('makes it')) {
+                    score += 2;
+                }
+
+                score = Math.min(score, 10);
+
+                feedback = `
+                    <p><strong>Example casual/friendly style:</strong></p>
+                    <p style="margin: 10px 0; padding: 15px; background: #f0f8ff; border-radius: 6px;">
+                    "Looking for headphones that actually block out noise? These are awesome! You get a crazy 30-hour battery life, so you can listen all day without recharging. Plus, the Bluetooth 5.0 means they connect super fast to your phone."
+                    </p>
+                    <p style="margin-top: 15px;"><strong>What makes this casual:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Direct address ("you", "your")</li>
+                        <li>Informal words ("awesome", "crazy", "super")</li>
+                        <li>Conversational phrases ("Looking for...?", "so you can...")</li>
+                        <li>Enthusiastic tone without being unprofessional</li>
+                        <li>Benefits-focused language</li>
+                    </ul>
+                `;
+
+            } else if (questionNum === 3) {
+                // Python Automation Question
+                const keywords = {
+                    'pandas': 2, 'pd': 2, 'read_csv': 2, 'import': 1,
+                    'regex': 2, 're': 2, 'pattern': 2, 'match': 1,
+                    'order #': 2, 'contains': 1, 'str.contains': 2,
+                    'auto': 1, 'flag': 2, 'to_csv': 2, 'export': 1
+                };
+
+                for (const [keyword, points] of Object.entries(keywords)) {
+                    if (answer.includes(keyword)) {
+                        score += points;
+                    }
+                }
+                score = Math.min(score, 10);
+
+                feedback = `
+                    <p><strong>Example solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>import pandas as pd
+import re
+
+# Load data
+df = pd.read_csv('conversations.csv')
+
+# Define pattern
+pattern = r'Hello, my order #\\d+'
+
+# Identify matches
+df['matches_pattern'] = df['text'].str.contains(pattern, regex=True, na=False)
+
+# Pre-tag matching conversations
+df.loc[df['matches_pattern'], 'category'] = 'order_inquiry'
+df['auto_tagged'] = df['matches_pattern']
+
+# Export with flag
+df.to_csv('conversations_preprocessed.csv', index=False)
+
+print(f"Auto-tagged {df['auto_tagged'].sum()} conversations")</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Use regex for flexible pattern matching</li>
+                        <li>Add a flag column to track automation</li>
+                        <li>Preserve original data—add columns, don't overwrite</li>
+                        <li>Document what was automated for quality review</li>
+                    </ul>
+                `;
+
+            } else if (questionNum === 4) {
+                // Bug Report Question
+                const keywords = {
+                    'reproduce': 3, 'step': 2, 'expected': 3, 'actual': 3,
+                    'timestamp': 2, 'jump': 1, 'backward': 1, '2 second': 2,
+                    'impact': 3, 'slow': 1, 'incorrect': 2,
+                    'workaround': 3, 'double-check': 1, 'manually': 1,
+                    'inconsistent': 2, 'other annotators': 2
+                };
+
+                for (const [keyword, points] of Object.entries(keywords)) {
+                    if (answer.includes(keyword)) {
+                        score += points;
+                    }
+                }
+                score = Math.min(score, 10);
+
+                feedback = `
+                    <p><strong>Strong bug report structure:</strong></p>
+                    <div style="background: #f7f9fc; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <p><strong>TITLE:</strong> Video annotation timestamp jumps backward by 2 seconds inconsistently</p>
+                        <p style="margin-top: 15px;"><strong>SEVERITY:</strong> High - affects annotation accuracy and productivity</p>
+                        <p style="margin-top: 15px;"><strong>STEPS TO REPRODUCE:</strong></p>
+                        <ol style="margin-left: 25px; line-height: 1.7;">
+                            <li>Open video annotation tool</li>
+                            <li>Load any video file >1 minute</li>
+                            <li>Mark a frame at timestamp (e.g., 00:45)</li>
+                            <li>Click "Next Frame" button</li>
+                            <li>Observe timestamp - sometimes jumps to 00:43 instead of 00:46</li>
+                        </ol>
+                        <p style="margin-top: 15px;"><strong>EXPECTED:</strong> Timestamp advances by 1 second</p>
+                        <p style="margin-top: 10px;"><strong>ACTUAL:</strong> Timestamp occasionally jumps backward by 2 seconds</p>
+                        <p style="margin-top: 15px;"><strong>IMPACT:</strong></p>
+                        <ul style="margin-left: 25px; line-height: 1.7;">
+                            <li>30% productivity loss (must manually verify each timestamp)</li>
+                            <li>Risk of incorrect data if annotators don't notice</li>
+                            <li>Affects all video annotation tasks</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>WORKAROUND:</strong> Manually verify timestamp display before saving each annotation</p>
+                        <p style="margin-top: 15px;"><strong>FREQUENCY:</strong> ~20% of frame markers (inconsistent)</p>
+                    </div>
+                `;
+            }
+
+            totalScore += score;
+            questionsAnswered++;
+
+            document.getElementById(`score-${questionNum}`).textContent = `Score: ${score}/10`;
+            document.getElementById(`feedback-text-${questionNum}`).innerHTML = feedback;
+            document.getElementById(`feedback-${questionNum}`).classList.add('show');
+
+            // Update progress
+            const progress = (questionsAnswered / totalQuestions) * 100;
+            document.getElementById('sim-progress').style.width = progress + '%';
+
+            // Disable submit button
+            event.target.disabled = true;
+            event.target.style.opacity = '0.5';
+        }
+
+        function nextQuestion(questionNum) {
+            document.getElementById(`sim-scenario-${questionNum - 1}`).style.display = 'none';
+            document.getElementById(`sim-scenario-${questionNum}`).style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showFinalResults() {
+            document.getElementById('sim-scenario-4').style.display = 'none';
+            document.getElementById('final-results').style.display = 'block';
+
+            const percentage = (totalScore / 40) * 100;
+            document.getElementById('final-score').textContent = `Final Score: ${totalScore}/40 (${percentage.toFixed(1)}%)`;
+
+            let assessment = '';
+            if (percentage >= 80) {
+                assessment = '<p style="color: #2e7d32; font-size: 18px; margin-top: 15px;"><strong>EXCELLENT</strong> - You demonstrate strong readiness for the Agentic AI Teacher role! You show critical thinking, technical aptitude, and understanding of Amazon\'s expectations.</p>';
+            } else if (percentage >= 65) {
+                assessment = '<p style="color: #f57c00; font-size: 18px; margin-top: 15px;"><strong>GOOD</strong> - Solid foundation! Focus on: explaining your reasoning clearly, mentioning Amazon Leadership Principles, and showing how you handle ambiguity.</p>';
+            } else if (percentage >= 50) {
+                assessment = '<p style="color: #f57c00; font-size: 18px; margin-top: 15px;"><strong>FAIR</strong> - You have the basics! Work on: structured problem-solving, technical skills (Python/SQL), and demonstrating customer-focused thinking.</p>';
+            } else {
+                assessment = '<p style="color: #d32f2f; font-size: 18px; margin-top: 15px;"><strong>NEEDS IMPROVEMENT</strong> - Study the Role-Specific Guide, practice Python basics, and review Amazon Leadership Principles. Run the simulation again!</p>';
+            }
+
+            document.getElementById('final-assessment').innerHTML = assessment;
+            window.scrollTo(0, 0);
+        }
+
+        function resetSimulation() {
+            totalScore = 0;
+            questionsAnswered = 0;
+            document.getElementById('sim-progress').style.width = '0%';
+
+            // Reset all scenarios
+            document.getElementById('sim-scenario-1').style.display = 'block';
+            document.getElementById('sim-scenario-2').style.display = 'none';
+            document.getElementById('sim-scenario-3').style.display = 'none';
+            document.getElementById('sim-scenario-4').style.display = 'none';
+            document.getElementById('final-results').style.display = 'none';
+
+            // Clear all inputs and feedback
+            for (let i = 1; i <= 4; i++) {
+                const textarea = document.getElementById(`sim-q${i}`);
+                if (textarea) textarea.value = '';
+                const feedback = document.getElementById(`feedback-${i}`);
+                if (feedback) feedback.classList.remove('show');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function showPracticeExercise(exerciseNum) {
+            // Hide all practice exercises
+            for (let i = 1; i <= 20; i++) {
+                const ex = document.getElementById(`practice-ex-${i}`);
+                if (ex) ex.style.display = 'none';
+            }
+            // Show selected exercise
+            document.getElementById(`practice-ex-${exerciseNum}`).style.display = 'block';
+            window.scrollTo(0, document.getElementById(`practice-ex-${exerciseNum}`).offsetTop - 100);
+        }
+
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling;
+            const code = codeBlock.textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                button.textContent = 'Failed';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        function evaluatePractice(exerciseNum) {
+            const answer = document.getElementById(`practice-q${exerciseNum}`).value.toLowerCase();
+            let feedback = '';
+
+            if (exerciseNum === 1) {
+                // Python: Validate Text Labels
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>def is_valid_label(label):
+    # Check length constraint
+    if len(label) < 3 or len(label) > 50:
+        return False
+
+    # Check if starts or ends with space
+    if label.startswith(' ') or label.endswith(' '):
+        return False
+
+    # Check if contains only valid characters
+    for char in label:
+        if not (char.isalnum() or char == ' ' or char == '_'):
+            return False
+
+    return True
+
+
+# Alternative solution using regex:
+import re
+
+def is_valid_label(label):
+    # Check length
+    if len(label) < 3 or len(label) > 50:
+        return False
+
+    # Check pattern: valid chars, no leading/trailing spaces
+    pattern = r'^[a-zA-Z0-9_][a-zA-Z0-9_ ]*[a-zA-Z0-9_]$'
+
+    # Special case for single character (between underscores/alphanumeric)
+    if len(label) == 3:
+        pattern = r'^[a-zA-Z0-9_ ]+$'
+        if label[0] == ' ' or label[-1] == ' ':
+            return False
+
+    return bool(re.match(pattern, label))
+
+
+# Test cases
+print(is_valid_label("Positive_Sentiment"))  # True
+print(is_valid_label("ab"))                  # False (too short)
+print(is_valid_label(" Invalid Label "))     # False (spaces at edges)
+print(is_valid_label("Label@123"))           # False (contains @)</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>String length validation with <code>len()</code></li>
+                        <li>Edge case handling with <code>startswith()</code> and <code>endswith()</code></li>
+                        <li>Character validation using <code>isalnum()</code> for letters/numbers</li>
+                        <li>Alternative: Regular expressions for pattern matching</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) where n is the length of the label</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(1)</p>
+                `;
+            } else if (exerciseNum === 2) {
+                // Python: Remove Duplicates
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>def remove_duplicates(annotations):
+    seen = set()
+    result = []
+
+    for annotation in annotations:
+        if annotation not in seen:
+            seen.add(annotation)
+            result.append(annotation)
+
+    return result
+
+
+# Alternative solution using dict (Python 3.7+, maintains order):
+def remove_duplicates(annotations):
+    return list(dict.fromkeys(annotations))
+
+
+# Test cases
+print(remove_duplicates(["cat", "dog", "cat", "bird", "dog", "fish"]))
+# Output: ["cat", "dog", "bird", "fish"]
+
+print(remove_duplicates(["positive", "negative", "neutral", "positive"]))
+# Output: ["positive", "negative", "neutral"]
+
+print(remove_duplicates([]))
+# Output: []</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Use a <code>set</code> to track seen items for O(1) lookup</li>
+                        <li>Build result list while checking set membership</li>
+                        <li>Preserve order of first occurrence</li>
+                        <li>Alternative: <code>dict.fromkeys()</code> leverages dictionary's unique keys and order preservation (Python 3.7+)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) where n is the number of annotations</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(n) for the set and result list</p>
+                `;
+            } else if (exerciseNum === 3) {
+                // Python: Count Words
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>import re
+from collections import Counter
+
+def count_words(text):
+    # Remove punctuation and convert to lowercase
+    words = re.findall(r'\\b[a-z]+\\b', text.lower())
+    return dict(Counter(words))
+
+# Alternative without regex:
+def count_words(text):
+    # Remove punctuation manually
+    text = text.lower()
+    for char in '.,!?;:':
+        text = text.replace(char, '')
+
+    words = text.split()
+    word_count = {}
+
+    for word in words:
+        word_count[word] = word_count.get(word, 0) + 1
+
+    return word_count
+
+# Test cases
+print(count_words("Hello world! Hello Python."))
+# Output: {"hello": 2, "world": 1, "python": 1}</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>String manipulation with <code>lower()</code> for case-insensitive comparison</li>
+                        <li>Regular expressions with <code>re.findall()</code> to extract words</li>
+                        <li>Counter from collections for efficient counting</li>
+                        <li>Dictionary <code>get()</code> method with default value</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) where n is the length of text</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(k) where k is the number of unique words</p>
+                `;
+            } else if (exerciseNum === 4) {
+                // Python: Merge Sorted Lists
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>def merge_sorted(list1, list2):
+    result = []
+    i, j = 0, 0
+
+    # Merge while both lists have elements
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    # Add remaining elements
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+
+    return result
+
+# Test cases
+print(merge_sorted([1, 3, 5, 7], [2, 4, 6, 8]))
+# Output: [1, 2, 3, 4, 5, 6, 7, 8]
+
+print(merge_sorted([1, 2, 10], [3, 4, 5]))
+# Output: [1, 2, 3, 4, 5, 10]</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Two-pointer technique for efficient merging</li>
+                        <li>Compare elements from both lists and add smaller one</li>
+                        <li>Handle remaining elements after one list is exhausted</li>
+                        <li>This is the merge step used in merge sort algorithm</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n + m) where n and m are lengths of input lists</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(n + m) for the result list</p>
+                `;
+            } else if (exerciseNum === 5) {
+                // Python: Top K Frequent
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>from collections import Counter
+
+def top_k_frequent(labels, k):
+    # Count frequencies
+    count = Counter(labels)
+
+    # Get k most common
+    return [label for label, freq in count.most_common(k)]
+
+# Alternative using sorting:
+def top_k_frequent(labels, k):
+    count = {}
+    for label in labels:
+        count[label] = count.get(label, 0) + 1
+
+    # Sort by frequency descending
+    sorted_labels = sorted(count.items(), key=lambda x: x[1], reverse=True)
+
+    return [label for label, freq in sorted_labels[:k]]
+
+# Test cases
+print(top_k_frequent(["positive", "negative", "positive", "neutral", "positive", "negative"], 2))
+# Output: ["positive", "negative"]</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Counter.most_common(k) efficiently returns top k elements</li>
+                        <li>Sorting with custom key function using lambda</li>
+                        <li>List comprehension for extracting labels from tuples</li>
+                        <li>For large k, heap-based approach would be more efficient</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n + k log k) with Counter, O(n log n) with sorting</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(n) for frequency map</p>
+                `;
+            } else if (exerciseNum === 6) {
+                // Python: Validate JSON
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>def validate_annotation(data):
+    # Check all required fields exist
+    required_fields = ['id', 'text', 'labels', 'quality_score']
+    for field in required_fields:
+        if field not in data:
+            return False
+
+    # Validate id: must be positive integer
+    if not isinstance(data['id'], int) or data['id'] <= 0:
+        return False
+
+    # Validate text: must be non-empty string
+    if not isinstance(data['text'], str) or len(data['text']) == 0:
+        return False
+
+    # Validate labels: must be non-empty list of strings
+    if not isinstance(data['labels'], list) or len(data['labels']) == 0:
+        return False
+    if not all(isinstance(label, str) for label in data['labels']):
+        return False
+
+    # Validate quality_score: must be integer between 1-10
+    if not isinstance(data['quality_score'], int):
+        return False
+    if data['quality_score'] < 1 or data['quality_score'] > 10:
+        return False
+
+    return True
+
+# Test cases
+print(validate_annotation({"id": 1, "text": "example", "labels": ["positive"], "quality_score": 8}))
+# Output: True
+
+print(validate_annotation({"id": -1, "text": "example", "labels": ["positive"], "quality_score": 8}))
+# Output: False</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Type checking with <code>isinstance()</code></li>
+                        <li>Validating nested structures (list of strings)</li>
+                        <li>Using <code>all()</code> for checking all elements meet condition</li>
+                        <li>Early return on validation failure</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) where n is number of labels</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(1)</p>
+                `;
+            } else if (exerciseNum === 7) {
+                // Python: Text Similarity
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>import re
+
+def jaccard_similarity(text1, text2):
+    # Convert to lowercase and extract words
+    words1 = set(re.findall(r'\\b[a-z]+\\b', text1.lower()))
+    words2 = set(re.findall(r'\\b[a-z]+\\b', text2.lower()))
+
+    # Handle empty case
+    if len(words1) == 0 and len(words2) == 0:
+        return 0.0
+
+    # Calculate Jaccard similarity
+    intersection = words1 & words2  # or words1.intersection(words2)
+    union = words1 | words2          # or words1.union(words2)
+
+    if len(union) == 0:
+        return 0.0
+
+    return round(len(intersection) / len(union), 2)
+
+# Test cases
+print(jaccard_similarity("the quick brown fox", "the lazy brown dog"))
+# Output: 0.4
+
+print(jaccard_similarity("hello world", "hello world"))
+# Output: 1.0
+
+print(jaccard_similarity("cat", "dog"))
+# Output: 0.0</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Set operations: intersection (&) and union (|)</li>
+                        <li>Jaccard similarity = |A ∩ B| / |A ∪ B|</li>
+                        <li>Regular expressions for word extraction</li>
+                        <li>Handling edge cases (empty strings)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n + m) where n, m are text lengths</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(k) where k is unique words</p>
+                `;
+            } else if (exerciseNum === 8) {
+                // Python: Batch Processor
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>def process_batch(items, process_func):
+    success = []
+    failed = []
+    results = []
+
+    for item in items:
+        try:
+            result = process_func(item)
+            success.append(item)
+            results.append(result)
+        except Exception as e:
+            failed.append(item)
+            # Optionally log the error
+            # print(f"Error processing {item}: {e}")
+
+    return {
+        "success": success,
+        "failed": failed,
+        "results": results
+    }
+
+# Example usage
+def validate(x):
+    if x < 0:
+        raise ValueError("Negative not allowed")
+    return x * 2
+
+result = process_batch([1, 2, -3, 4, -5], validate)
+print(result)
+# Output: {
+#     "success": [1, 2, 4],
+#     "failed": [-3, -5],
+#     "results": [2, 4, 8]
+# }</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Exception handling with try-except blocks</li>
+                        <li>Continue processing after errors (fault tolerance)</li>
+                        <li>Tracking success and failure separately</li>
+                        <li>Higher-order functions (function as parameter)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) where n is number of items</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(n) for tracking lists</p>
+                `;
+            } else if (exerciseNum === 9) {
+                // Python: LRU Cache
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.cache = OrderedDict()
+        self.capacity = capacity
+
+    def get(self, key):
+        if key not in self.cache:
+            return None
+        # Move to end (most recently used)
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        if key in self.cache:
+            # Update existing key and move to end
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+
+        # Check capacity and remove oldest
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)  # Remove first (oldest)
+
+# Test cases
+cache = LRUCache(2)
+cache.put(1, "one")
+cache.put(2, "two")
+print(cache.get(1))     # "one"
+cache.put(3, "three")   # evicts key 2
+print(cache.get(2))     # None
+print(cache.get(3))     # "three"</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>OrderedDict maintains insertion order and allows O(1) reordering</li>
+                        <li>move_to_end() marks item as recently used</li>
+                        <li>popitem(last=False) removes oldest item</li>
+                        <li>Both get and put operations are O(1)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(1) for both get and put</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(capacity)</p>
+                `;
+            } else if (exerciseNum === 10) {
+                // Python: Multi-threaded Parser
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>from concurrent.futures import ThreadPoolExecutor, as_completed
+
+def parallel_parse(files, parse_func, num_threads=4):
+    results = []
+
+    with ThreadPoolExecutor(max_workers=num_threads) as executor:
+        # Submit all tasks
+        future_to_file = {executor.submit(parse_func, file): file
+                         for file in files}
+
+        # Collect results as they complete
+        for future in as_completed(future_to_file):
+            file = future_to_file[future]
+            try:
+                result = future.result()
+                results.extend(result)  # Combine results
+            except Exception as e:
+                print(f"Error parsing {file}: {e}")
+                # Continue with other files
+
+    return results
+
+# Example usage
+def parse_file(filename):
+    # Simulate parsing
+    return [f"item_from_{filename}"]
+
+files = ["file1.txt", "file2.txt", "file3.txt"]
+results = parallel_parse(files, parse_file)
+print(results)
+# Output: ["item_from_file1.txt", "item_from_file2.txt", "item_from_file3.txt"]</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>ThreadPoolExecutor manages thread pool automatically</li>
+                        <li>as_completed() yields futures as they finish</li>
+                        <li>Context manager (with) ensures proper cleanup</li>
+                        <li>Exception handling per task for fault tolerance</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n/t) where n is files and t is threads</p>
+                    <p style="margin-top: 10px;"><strong>Space Complexity:</strong> O(n) for results</p>
+                `;
+            } else if (exerciseNum === 11) {
+                // SQL: Query Annotations
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT *
+FROM annotations
+WHERE quality_score >= 8
+ORDER BY quality_score DESC, created_date DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Explanation:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li><code>SELECT *</code> - Returns all columns from the table</li>
+                        <li><code>WHERE quality_score >= 8</code> - Filters for quality scores of 8 or higher</li>
+                        <li><code>ORDER BY quality_score DESC</code> - Sorts by quality score (highest first)</li>
+                        <li><code>created_date DESC</code> - Secondary sort by date (most recent first)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Filtering with WHERE clause for conditional selection</li>
+                        <li>Multi-level sorting with ORDER BY (primary and secondary sort)</li>
+                        <li>DESC keyword for descending order (highest/most recent first)</li>
+                        <li>Comparison operators (>=) for numeric filtering</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Common Mistake:</strong> Forgetting the secondary sort by date, which would not properly order records with the same quality score.</p>
+                `;
+            } else if (exerciseNum === 12) {
+                // SQL: Training Data Stats
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT
+    annotator_id,
+    COUNT(*) AS total_annotations,
+    ROUND(AVG(quality_score), 2) AS avg_quality
+FROM annotations
+GROUP BY annotator_id
+HAVING COUNT(*) >= 3
+ORDER BY avg_quality DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Explanation:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li><code>COUNT(*)</code> - Counts total annotations per annotator</li>
+                        <li><code>AVG(quality_score)</code> - Calculates average quality score</li>
+                        <li><code>ROUND(..., 2)</code> - Rounds average to 2 decimal places</li>
+                        <li><code>GROUP BY annotator_id</code> - Aggregates data by each annotator</li>
+                        <li><code>HAVING COUNT(*) >= 3</code> - Filters groups to only those with 3+ annotations</li>
+                        <li><code>ORDER BY avg_quality DESC</code> - Sorts by average quality (highest first)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Aggregate functions: COUNT, AVG for statistics</li>
+                        <li>GROUP BY for grouping rows by column value</li>
+                        <li>HAVING clause for filtering after aggregation (unlike WHERE which filters before)</li>
+                        <li>ROUND function for decimal precision control</li>
+                        <li>Column aliases (AS) for readable output names</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>WHY HAVING instead of WHERE:</strong> WHERE filters individual rows before grouping, while HAVING filters grouped results after aggregation. Use HAVING when filtering on aggregate functions like COUNT() or AVG().</p>
+                `;
+            } else if (exerciseNum === 13) {
+                // SQL: Join Tables
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT
+    a.id,
+    a.text,
+    a.quality_score,
+    an.name AS annotator_name
+FROM annotations a
+JOIN annotators an ON a.annotator_id = an.id
+ORDER BY a.quality_score DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Explanation:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>JOIN combines rows from two tables based on related column</li>
+                        <li>Table aliases (a, an) make query more readable</li>
+                        <li>ON clause specifies the join condition</li>
+                        <li>Column alias AS renames column in output</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>INNER JOIN returns only matching rows</li>
+                        <li>Foreign key relationship: annotator_id references annotators.id</li>
+                        <li>Table aliases simplify column references</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 14) {
+                // SQL: Daily Metrics
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT
+    created_date,
+    COUNT(*) AS total_annotations,
+    ROUND(AVG(quality_score), 1) AS avg_quality
+FROM annotations
+GROUP BY created_date
+HAVING COUNT(*) > 5
+ORDER BY created_date DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Grouping by date to create daily aggregates</li>
+                        <li>HAVING with COUNT to filter low-volume days</li>
+                        <li>Multiple aggregations in single query</li>
+                        <li>Useful for trend analysis and reporting</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 15) {
+                // SQL: Ranking Annotators
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>WITH annotator_stats AS (
+    SELECT
+        annotator_id,
+        ROUND(AVG(quality_score), 2) AS avg_quality,
+        COUNT(*) AS total_annotations
+    FROM annotations
+    GROUP BY annotator_id
+    HAVING COUNT(*) >= 5
+)
+SELECT
+    annotator_id,
+    avg_quality,
+    total_annotations,
+    RANK() OVER (ORDER BY avg_quality DESC) as rank
+FROM annotator_stats
+ORDER BY rank;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>CTE (Common Table Expression) with WITH clause</li>
+                        <li>RANK() window function assigns rank based on ordering</li>
+                        <li>OVER clause defines the window for ranking</li>
+                        <li>Ranks can have ties (same avg_quality gets same rank)</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 16) {
+                // SQL: Moving Average
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT
+    date,
+    avg_quality,
+    ROUND(AVG(avg_quality) OVER (
+        ORDER BY date
+        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+    ), 2) as moving_avg_7day
+FROM daily_quality
+ORDER BY date DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Window function with frame specification</li>
+                        <li>ROWS BETWEEN defines the sliding window</li>
+                        <li>6 PRECEDING + CURRENT ROW = 7 days total</li>
+                        <li>Useful for smoothing out daily fluctuations</li>
+                        <li>Moving averages help identify trends</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 17) {
+                // SQL: Self-Join Analysis
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>SELECT
+    a1.annotator_id,
+    a1.id as low_quality_id,
+    a2.id as high_quality_id,
+    (a2.quality_score - a1.quality_score) as score_difference
+FROM annotations a1
+JOIN annotations a2 ON a1.annotator_id = a2.annotator_id
+WHERE a2.quality_score - a1.quality_score >= 3
+    AND a1.id < a2.id  -- Avoid duplicate pairs
+ORDER BY a1.annotator_id, score_difference DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Self-join: joining table with itself using aliases</li>
+                        <li>Comparing rows within same annotator</li>
+                        <li>a1.id < a2.id prevents duplicate pairs (1,5) and (5,1)</li>
+                        <li>Useful for finding inconsistencies in annotator performance</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 18) {
+                // SQL: Recursive Query
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>WITH RECURSIVE category_tree AS (
+    -- Base case: start with root category
+    SELECT id, name, 0 as level
+    FROM categories
+    WHERE id = 1
+
+    UNION ALL
+
+    -- Recursive case: find children
+    SELECT c.id, c.name, ct.level + 1
+    FROM categories c
+    JOIN category_tree ct ON c.parent_id = ct.id
+)
+SELECT * FROM category_tree
+ORDER BY level, id;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>WITH RECURSIVE enables recursive queries</li>
+                        <li>Base case: starting point (root node)</li>
+                        <li>Recursive case: references the CTE itself</li>
+                        <li>UNION ALL combines base and recursive results</li>
+                        <li>Recursion stops when no more rows match</li>
+                        <li>Used for hierarchical data: org charts, categories, etc.</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 19) {
+                // SQL: Complex Aggregation
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>WITH dept_avg AS (
+    SELECT
+        an.department,
+        ROUND(AVG(a.quality_score), 2) AS dept_avg_quality
+    FROM annotations a
+    JOIN annotators an ON a.annotator_id = an.id
+    GROUP BY an.department
+),
+annotator_stats AS (
+    SELECT
+        an.department,
+        an.name,
+        ROUND(AVG(a.quality_score), 2) AS avg_quality
+    FROM annotations a
+    JOIN annotators an ON a.annotator_id = an.id
+    GROUP BY an.department, an.name
+)
+SELECT
+    ast.department,
+    ast.name AS annotator_name,
+    ast.avg_quality,
+    ROUND(((ast.avg_quality - da.dept_avg_quality) / da.dept_avg_quality * 100), 1) AS pct_vs_dept_avg
+FROM annotator_stats ast
+JOIN dept_avg da ON ast.department = da.department
+
+UNION ALL
+
+SELECT
+    department,
+    'DEPT_TOTAL' AS annotator_name,
+    dept_avg_quality AS avg_quality,
+    0.0 AS pct_vs_dept_avg
+FROM dept_avg
+
+ORDER BY department, annotator_name DESC;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Multiple CTEs for breaking down complex logic</li>
+                        <li>Joining aggregated data back together</li>
+                        <li>UNION ALL to combine detail and summary rows</li>
+                        <li>Percentage calculation formula</li>
+                        <li>Hierarchical reporting with totals</li>
+                    </ul>
+                `;
+            } else if (exerciseNum === 20) {
+                // SQL: Advanced Window Functions
+                feedback = `
+                    <p style="margin-bottom: 15px;"><strong>Solution:</strong></p>
+                    <div class="code-example">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>WITH quality_flags AS (
+    SELECT
+        id,
+        annotator_id,
+        quality_score,
+        created_at,
+        CASE WHEN quality_score > 8 THEN 1 ELSE 0 END as is_high_quality,
+        LAG(CASE WHEN quality_score > 8 THEN 1 ELSE 0 END, 1, 0)
+            OVER (PARTITION BY annotator_id ORDER BY created_at) as prev_quality,
+        ROW_NUMBER() OVER (PARTITION BY annotator_id ORDER BY created_at) as rn
+    FROM annotations
+),
+streak_groups AS (
+    SELECT
+        *,
+        rn - SUM(CASE WHEN is_high_quality = 1 AND prev_quality = 0 THEN 1 ELSE 0 END)
+            OVER (PARTITION BY annotator_id ORDER BY created_at) as streak_group
+    FROM quality_flags
+    WHERE is_high_quality = 1
+),
+streaks AS (
+    SELECT
+        annotator_id,
+        MIN(id) as streak_start_id,
+        MAX(id) as streak_end_id,
+        COUNT(*) as streak_length
+    FROM streak_groups
+    GROUP BY annotator_id, streak_group
+)
+SELECT *
+FROM streaks
+WHERE streak_length >= 3
+ORDER BY streak_length DESC, annotator_id;</code></pre>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Key Concepts:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>LAG() accesses previous row within partition</li>
+                        <li>PARTITION BY groups data for window functions</li>
+                        <li>Streak detection using cumulative sum technique</li>
+                        <li>Multiple CTEs for step-by-step transformation</li>
+                        <li>Advanced pattern: gaps and islands problem</li>
+                    </ul>
+                `;
+            }
+
+            document.getElementById(`practice-feedback-text-${exerciseNum}`).innerHTML = feedback;
+            document.getElementById(`practice-feedback-${exerciseNum}`).classList.add('show');
+            event.target.disabled = true;
+            event.target.style.opacity = '0.5';
+        }
+
+        function evaluateWriting() {
+            const question = document.getElementById('interview-question').value.trim();
+            const answer = document.getElementById('your-answer').value.trim();
+
+            if (!question || !answer) {
+                alert('Please enter both a question and your answer.');
+                return;
+            }
+
+            // Analyze the answer
+            const wordCount = answer.split(/\s+/).length;
+            const hasSTAR = {
+                situation: /situation|context|background|when|during|while/i.test(answer),
+                task: /task|challenge|problem|responsible|needed to|had to/i.test(answer),
+                action: /\b(i|my approach|i decided|i implemented|i created|i worked|i developed|i analyzed)/i.test(answer),
+                result: /result|outcome|achieved|improved|learned|led to|impact/i.test(answer)
+            };
+
+            const hasLeadershipPrinciple = /customer|quality|learn|curious|dive deep|ownership|bias for action|deliver|standard/i.test(answer);
+            const hasSpecifics = /\d+|percent|specific|example|instance/i.test(answer);
+            const hasRelevance = /role|position|team|amazon|agi|experience/i.test(answer);
+
+            // Generate feedback
+            let feedback = '<div style="line-height: 1.8;">';
+
+            // Overall assessment
+            if (wordCount < 50) {
+                feedback += '<p style="color: #d32f2f; font-weight: bold; margin-bottom: 15px;">⚠ Your answer is too brief (' + wordCount + ' words). Aim for 100-200 words for most interview questions.</p>';
+            } else if (wordCount > 300) {
+                feedback += '<p style="color: #f57c00; font-weight: bold; margin-bottom: 15px;">⚠ Your answer is quite long (' + wordCount + ' words). Try to be more concise while keeping key details.</p>';
+            } else {
+                feedback += '<p style="color: #2e7d32; font-weight: bold; margin-bottom: 15px;">✓ Good length (' + wordCount + ' words) - appropriate for most interview responses.</p>';
+            }
+
+            // STAR structure feedback
+            feedback += '<h4 style="color: #4a6b8a; margin: 20px 0 10px 0;">Structure Analysis (STAR Method)</h4>';
+            feedback += '<ul style="margin-left: 20px;">';
+
+            if (hasSTAR.situation) {
+                feedback += '<li style="color: #2e7d32;">✓ <strong>Situation:</strong> You provided context</li>';
+            } else {
+                feedback += '<li style="color: #d32f2f;">✗ <strong>Situation:</strong> Consider starting with context. Try: "In my previous role as [position], I encountered..."</li>';
+            }
+
+            if (hasSTAR.task) {
+                feedback += '<li style="color: #2e7d32;">✓ <strong>Task:</strong> You identified the challenge</li>';
+            } else {
+                feedback += '<li style="color: #d32f2f;">✗ <strong>Task:</strong> Clarify what you needed to accomplish. Try: "The challenge was to..."</li>';
+            }
+
+            if (hasSTAR.action) {
+                feedback += '<li style="color: #2e7d32;">✓ <strong>Action:</strong> You described your approach</li>';
+            } else {
+                feedback += '<li style="color: #d32f2f;">✗ <strong>Action:</strong> Explain what YOU did specifically. Try: "My approach was to..." or "I implemented..."</li>';
+            }
+
+            if (hasSTAR.result) {
+                feedback += '<li style="color: #2e7d32;">✓ <strong>Result:</strong> You shared the outcome</li>';
+            } else {
+                feedback += '<li style="color: #d32f2f;">✗ <strong>Result:</strong> Always end with impact. Try: "As a result, we achieved..." or "This led to..."</li>';
+            }
+            feedback += '</ul>';
+
+            // Content quality
+            feedback += '<h4 style="color: #4a6b8a; margin: 20px 0 10px 0;">Content Quality</h4>';
+            feedback += '<ul style="margin-left: 20px;">';
+
+            if (hasSpecifics) {
+                feedback += '<li style="color: #2e7d32;">✓ Includes specific details or metrics</li>';
+            } else {
+                feedback += '<li style="color: #f57c00;">⚠ Add specific examples or numbers. Instead of "improved efficiency," say "reduced processing time by 30 percent"</li>';
+            }
+
+            if (hasLeadershipPrinciple) {
+                feedback += '<li style="color: #2e7d32;">✓ References Amazon Leadership Principles or key values</li>';
+            } else {
+                feedback += '<li style="color: #f57c00;">⚠ Consider connecting to Amazon Leadership Principles (Customer Obsession, Dive Deep, Learn and Be Curious, etc.)</li>';
+            }
+
+            if (hasRelevance) {
+                feedback += '<li style="color: #2e7d32;">✓ Shows relevance to the role or Amazon</li>';
+            } else {
+                feedback += '<li style="color: #f57c00;">⚠ Strengthen by connecting this experience to the AGI Data Services role. How does this prepare you for annotation work?</li>';
+            }
+
+            feedback += '</ul>';
+
+            // Suggested improvements
+            feedback += '<h4 style="color: #4a6b8a; margin: 20px 0 10px 0;">Suggested Sentence Openers</h4>';
+            feedback += '<div style="background: #f0f4f8; padding: 15px; border-radius: 6px; margin-top: 10px;">';
+
+            if (!hasSTAR.situation) {
+                feedback += '<p style="margin-bottom: 10px;"><strong>To set context:</strong> "During my time working on [project], I encountered a situation where..."</p>';
+            }
+
+            if (!hasSTAR.action) {
+                feedback += '<p style="margin-bottom: 10px;"><strong>To describe your approach:</strong> "My approach was to first [step 1], which allowed me to [benefit]..."</p>';
+            }
+
+            if (!hasSTAR.result) {
+                feedback += '<p style="margin-bottom: 10px;"><strong>To show impact:</strong> "As a result, we achieved [specific outcome], which improved [metric] by [amount]..."</p>';
+            }
+
+            feedback += '<p style="margin-bottom: 10px;"><strong>To show growth mindset:</strong> "While I\'m still developing my expertise in [area], I\'ve made significant progress by..."</p>';
+            feedback += '<p><strong>To connect to Amazon:</strong> "This experience aligns with Amazon\'s principle of [Leadership Principle] because..."</p>';
+            feedback += '</div>';
+
+            // Overall score
+            let score = 0;
+            if (wordCount >= 50 && wordCount <= 300) score += 2;
+            if (hasSTAR.situation) score += 2;
+            if (hasSTAR.task) score += 2;
+            if (hasSTAR.action) score += 2;
+            if (hasSTAR.result) score += 2;
+            if (hasLeadershipPrinciple) score += 1;
+            if (hasSpecifics) score += 1;
+            if (hasRelevance) score += 1;
+
+            feedback += '<div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #4caf50;">';
+            feedback += '<h4 style="color: #2e7d32; margin-bottom: 10px;">Overall Assessment</h4>';
+            feedback += '<p style="font-size: 20px; font-weight: bold; color: #4a6b8a; margin-bottom: 10px;">Score: ' + score + '/13</p>';
+
+            if (score >= 11) {
+                feedback += '<p style="line-height: 1.7;">Excellent answer! You demonstrated strong structure, relevant details, and professional communication. You\'re well-prepared for this interview question.</p>';
+            } else if (score >= 8) {
+                feedback += '<p style="line-height: 1.7;">Good foundation! Your answer has solid elements but could be strengthened with more specific details, better structure, or clearer connection to Amazon\'s values.</p>';
+            } else if (score >= 5) {
+                feedback += '<p style="line-height: 1.7;">Fair start. Focus on incorporating the STAR method, adding specific examples with metrics, and connecting your experience to the role requirements.</p>';
+            } else {
+                feedback += '<p style="line-height: 1.7;">Needs development. Review the Role-Specific Guide for sample answers and practice using the STAR structure. Be more specific and detailed in your responses.</p>';
+            }
+
+            feedback += '</div>';
+            feedback += '</div>';
+
+            // Display feedback
+            document.getElementById('writing-feedback-content').innerHTML = feedback;
+
+            // Generate model answer
+            generateModelAnswer(question);
+
+            document.getElementById('writing-feedback').style.display = 'block';
+            document.getElementById('writing-form').style.opacity = '0.5';
+            window.scrollTo(0, document.getElementById('writing-feedback').offsetTop - 100);
+        }
+
+        function generateModelAnswer(question) {
+            const questionLower = question.toLowerCase();
+            let modelAnswer = '';
+
+            // Generate context-appropriate model answers based on question type
+            if (questionLower.includes('looking for') || questionLower.includes('next role')) {
+                modelAnswer = `I'm looking for a role where I can contribute to meaningful AI advancement while developing deep expertise in training data quality. I'm particularly drawn to the Agentic AI Teacher position because it combines technical work with problem-solving, where attention to detail directly impacts product outcomes. I want to work with a team that values continuous learning and innovation, and where I can grow from foundational annotation work into more strategic data quality initiatives. The opportunity to work with Large Language Models at Amazon's scale is especially exciting because this technology is transforming how millions of customers interact with information, and I want to be part of ensuring that foundation is built on high-quality, reliable data.`;
+            } else if (questionLower.includes('learn') && questionLower.includes('skill')) {
+                modelAnswer = `In my previous role, I needed to quickly learn SQL to analyze customer feedback patterns for a quarterly report. The challenge was that I had only two weeks and no prior database experience. My approach was to first identify exactly what I needed to accomplish—writing queries to extract and aggregate customer sentiment data. I spent the first three days completing an online SQL tutorial focused on SELECT statements, JOINs, and GROUP BY functions. Then I applied what I learned immediately by working with a subset of real data, asking our database administrator to review my queries for optimization. I also created a reference document of common query patterns I could reuse. As a result, I delivered the report on time with accurate insights that led to two product improvements. This experience taught me that I can master new technical skills quickly when I break them into manageable pieces, apply them immediately, and seek feedback from experts. This directly applies to the AGI role, where I'll need to continuously learn new annotation guidelines and technical tools.`;
+            } else if (questionLower.includes('ambiguous') || questionLower.includes('unclear')) {
+                modelAnswer = `During a content moderation project, I encountered ambiguous guidelines that said to "flag inappropriate content" but the examples showed inconsistent standards for borderline cases. The task was to review 500 posts daily with accuracy above 95%. My action was to first document 10 specific edge cases I was unsure about, then reach out to my team lead with concrete examples rather than vague questions. While waiting for clarification, I reviewed the guidelines thoroughly and identified that most examples prioritized user safety over borderline free expression. I made a reasoned decision to err on the side of caution for ambiguous cases and flagged them for secondary review rather than making a final call myself. I also maintained a personal log of my reasoning for each ambiguous case. When my lead responded, my interpretation was 90% aligned with their guidance, and my flagging approach was praised. As a result, my accuracy remained at 97% and the team adopted my edge case documentation as a training resource. This demonstrates Amazon's "Have Backbone; Disagree and Commit" principle—I questioned unclear guidelines, but moved forward with reasoned judgment while documenting my approach.`;
+            } else if (questionLower.includes('python') || questionLower.includes('automation')) {
+                modelAnswer = `While I'm actively developing my Python skills, I can share how I've applied programming thinking to improve workflows. In a data entry role, I noticed we were manually checking 200 spreadsheet entries daily for formatting errors, which took 90 minutes. I researched Excel formulas and learned I could automate this validation. I created a formula-based checking system that flagged missing required fields, incorrect date formats, and values outside expected ranges. This reduced checking time to 15 minutes. Building on this success, I've been learning Python through online courses and recently wrote a script that validates CSV files against multiple rules—checking field completeness, data types, and value ranges—similar to what would be needed for annotation work. While I'm still building proficiency with libraries like pandas, I understand automation's value: define clear rules, apply them systematically, and generate actionable reports. I'm excited to apply Python in a production environment at Amazon where I can scale annotation quality checks and learn from experienced engineers.`;
+            } else if (questionLower.includes('tell me about yourself') || questionLower.includes('introduce yourself')) {
+                modelAnswer = `I'm a detail-oriented professional passionate about contributing to AI advancement through high-quality training data. My background in [previous field] has given me strong analytical skills and experience working with complex information systems. What draws me to the Agentic AI Teacher role is the combination of technical work, continuous learning, and direct impact on customer experience. I've been actively preparing for this transition by learning Python for data automation, studying how Large Language Models work, and practicing multi-modal annotation techniques. I'm particularly excited about Amazon's approach to AI development—the scale, the customer focus, and the commitment to quality standards. I thrive in environments where precision matters and where I can see the direct impact of my work. I'm eager to bring my attention to detail, problem-solving mindset, and enthusiasm for learning to the AGI Data Services team, starting with foundational annotation work and growing into more complex data quality initiatives.`;
+            } else {
+                // Generic strong answer structure
+                modelAnswer = `[SITUATION] In my previous role as [position], I encountered a situation where [context and background]. This was particularly important because [relevance to customer/team/outcome]. [TASK] The challenge was to [specific objective], and I needed to [requirements or constraints]. [ACTION] My approach was to first [step 1], which allowed me to [benefit of step 1]. Then I [step 2], collaborating with [team/person] to ensure [quality aspect]. I also [step 3] because I wanted to [reasoning]. Throughout this process, I maintained focus on [key principle or value]. [RESULT] As a result, we achieved [specific outcome with metrics where possible], which improved [measurable impact] by [percentage or amount]. This experience taught me the importance of [key lesson], and it's directly relevant to the Agentic AI Teacher role because [connection to Amazon AGI work]. This aligns with Amazon's leadership principle of [relevant principle] in that [explanation of alignment].`;
+            }
+
+            const modelAnswerHTML = `
+                <div style="background: #e3f2fd; padding: 25px; border-radius: 10px; border-left: 5px solid #2196f3;">
+                    <h4 style="color: #1565c0; margin-bottom: 15px;">Model Answer Example</h4>
+                    <p style="line-height: 1.8; color: #333;">${modelAnswer}</p>
+                    <div style="background: white; padding: 15px; border-radius: 6px; margin-top: 15px;">
+                        <p style="font-size: 14px; color: #666; margin: 0;"><strong>Why this works:</strong> Uses STAR structure, includes specific details, connects to role requirements, demonstrates Amazon Leadership Principles, shows growth mindset, and maintains professional yet authentic tone.</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('model-answer-section').innerHTML = modelAnswerHTML;
+        }
+
+        function tryAgain() {
+            // Keep the question, clear the answer and feedback to allow revision
+            document.getElementById('your-answer').value = '';
+            document.getElementById('writing-feedback').style.display = 'none';
+            document.getElementById('writing-form').style.opacity = '1';
+            document.getElementById('your-answer').focus();
+            window.scrollTo(0, document.getElementById('your-answer').offsetTop - 100);
+        }
+
+        function clearWritingForm() {
+            document.getElementById('interview-question').value = '';
+            document.getElementById('your-answer').value = '';
+        }
+
+        function resetWritingPractice() {
+            clearWritingForm();
+            document.getElementById('writing-feedback').style.display = 'none';
+            document.getElementById('writing-form').style.opacity = '1';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
