@@ -20,7 +20,7 @@ Both versions include:
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Web Application (Easiest)
 
@@ -57,12 +57,12 @@ Both versions include:
 
 4. **Navigate the menu:**
    - Choose Practice Mode to select specific questions
-   - Choose Full Mock Interview for complete 5-question simulation
+   - Choose Full Mock Interview for a complete 5-question simulation
    - Review past sessions to see your previous practice
 
 ---
 
-## 🎯 Features Breakdown
+##  Features Breakdown
 
 ### Practice Modes
 
@@ -196,7 +196,7 @@ Free credits available for new accounts.
 
 ---
 
-## 📊 Understanding Your Session Data
+##  Understanding Your Session Data
 
 ### Python CLI
 Sessions saved as JSON files:
@@ -252,7 +252,7 @@ Ensured through: clear guidelines, training, calibration, inter-annotator agreem
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Python CLI Issues
 
@@ -329,7 +329,7 @@ Incorporate feedback and answer the same question again
 
 ---
 
-## 🎯 Ready to Interview?
+### Ready to Interview?
 
 ### You're ready when you can:
 
@@ -343,7 +343,7 @@ Incorporate feedback and answer the same question again
 
 ---
 
-## 📞 Support & Feedback
+## Support & Feedback
 
 **Questions about the simulator?**
 Review this README and try the built-in tips and guides.
@@ -356,7 +356,7 @@ Visit https://console.anthropic.com/ for API documentation.
 
 ---
 
-## 🎉 Good Luck!
+##  Good Luck!
 
 You've got comprehensive tools to prepare. The key is **consistent practice**:
 
